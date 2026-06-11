@@ -13,28 +13,6 @@ Pure HTML, CSS, and vanilla JavaScript — no frameworks, no build step.
 - Text scramble effect on hero headline
 - Fully responsive
 
-## Structure
-
-```
-Portfolio.html   # Main page
-styles.css       # All styles
-portfolio.js     # Animations and interactions
-assets/          # Portrait image
-favicon.svg      # YR monogram favicon
-```
-
-## Running locally
-
-```bash
-python3 -m http.server 8080
-# open http://localhost:8080/Portfolio.html
-```
-
-## Projects featured
-
-- **MCP Docs Server** — MCP server that exposes documentation as LLM-accessible resources
-- **RLM Implementation** — Recursive Language Models for reasoning beyond a single context window
-
 ## Contact
 
 - Email: yashrepal0508@gmail.com
