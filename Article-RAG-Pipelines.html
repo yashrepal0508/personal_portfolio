@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Designing RAG pipelines that actually stay accurate — Yash Repal</title>
+<meta name="description" content="The architecture I reach for to keep retrieval-augmented generation grounded in production." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="blog.css" />
+</head>
+<body class="article">
+
+<div class="progress-bar"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="mark">YR</span>Yash Repal</a>
+    <div class="nav-links">
+      <a href="index.html#about">About</a>
+      <a href="index.html#stack">Stack</a>
+      <a href="index.html#work">Work</a>
+      <a href="Blog.html" class="active">Blog</a>
+      <a class="nav-cta" href="index.html#contact">Let's talk</a>
+    </div>
+    <button class="menu-btn" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<div class="article-wrap" data-screen-label="Article">
+  <div class="article-top">
+    <a class="back-link" href="Blog.html">← Back to blog</a>
+  </div>
+
+  <header class="article-header">
+    <div class="head-aurora"><span class="h1"></span><span class="h2"></span></div>
+    <span class="tagpill">RAG</span>
+    <h1>Designing RAG pipelines that <span class="grad">actually stay accurate</span></h1>
+    <div class="article-meta">
+      <img class="av" src="assets/portrait.jpeg" alt="Yash Repal" />
+      <span class="who">Yash Repal</span>
+      <span class="sep"></span>
+      <span>Jun 12, 2026</span>
+      <span class="sep"></span>
+      <span>9 min read</span>
+      <button class="copy-btn" data-copy><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span class="lbl">Copy link</span></button>
+    </div>
+  </header>
+
+  <div class="article-body">
+    <article class="prose">
+      <p class="lead">Almost every retrieval-augmented generation demo looks magical for about ten minutes. You point it at some documents, ask a question, and a fluent, confident answer comes back. Then you ship it, the corpus grows, the questions get weirder, and the same system starts inventing things with exactly the same confidence. This is a piece about closing that gap — the architecture I reach for to keep RAG grounded once real users show up.</p>
+
+      <h2 id="problem">Why demo RAG drifts</h2>
+      <p>The default RAG recipe — embed everything, stuff the top-k chunks into a prompt, hope for the best — fails for boring, structural reasons, not because the model is "not smart enough." Retrieval surfaces the wrong context, or the right context cut in half. The model, asked to answer regardless, fills the gap. <strong>Hallucination is usually a retrieval problem wearing a generation costume.</strong></p>
+      <p>So the work isn't prompt-whispering. It's building a pipeline where each stage is observable and measurable, and where the model is given a graceful way to say "I don't have enough to answer." Three stages matter most: how you chunk, how you retrieve, and how you measure.</p>
+
+      <blockquote><p>Treat retrieval as a search problem you can evaluate, not a vibe you tune by eye.</p></blockquote>
+
+      <h2 id="chunking">Chunking that respects meaning</h2>
+      <p>Fixed-size character chunking is the first thing to go. Splitting every 1,000 characters routinely slices a definition from its example, or a table from its header, and the embedding for that fragment ends up meaning nothing in particular. Instead, chunk along the document's own structure — headings, list boundaries, paragraphs — and only fall back to size limits inside a section.</p>
+      <pre><code><span class="c"># structure-aware splitting, size as a guardrail not the rule</span>
+<span class="k">def</span> <span class="f">chunk_document</span>(doc, max_tokens=<span class="s">512</span>, overlap=<span class="s">64</span>):
+    sections = split_on_headings(doc)
+    <span class="k">for</span> sec <span class="k">in</span> sections:
+        <span class="k">if</span> token_len(sec) &lt;= max_tokens:
+            <span class="k">yield</span> sec
+        <span class="k">else</span>:
+            <span class="k">yield from</span> window(sec, max_tokens, overlap)</code></pre>
+      <p>Two details earn their keep: a small <strong>overlap</strong> between adjacent chunks so a sentence spanning a boundary survives, and attaching <strong>metadata</strong> — source title, section heading, last-updated date — to every chunk. That metadata is what lets you filter, cite, and expire stale content later.</p>
+
+      <div class="callout"><span class="ic">◆</span><p>Carry the section heading <em>inside</em> the embedded text, not just in metadata. "Refund policy → Enterprise plans → 30 days" embeds far more usefully than a naked "30 days."</p></div>
+
+      <h2 id="retrieval">Retrieval you can measure</h2>
+      <p>Pure vector search is good at "things that mean roughly this" and bad at exact terms — error codes, product SKUs, names. Pure keyword search is the opposite. <strong>Hybrid retrieval</strong> — dense embeddings plus a lexical signal like BM25, fused together — covers both, and it's the single highest-leverage change in most pipelines.</p>
+      <p>On top of that, a <strong>reranker</strong> earns its latency. Retrieve generously (say, the top 30 candidates), then have a cross-encoder score each candidate against the actual query and keep the best handful. Retrieval gets you in the neighbourhood; reranking picks the right house.</p>
+      <pre><code><span class="c"># retrieve wide, rerank narrow</span>
+candidates = hybrid_search(query, k=<span class="s">30</span>)        <span class="c"># dense + BM25</span>
+ranked = reranker.score(query, candidates)
+context = ranked[:<span class="s">5</span>]                          <span class="c"># feed only the best</span></code></pre>
+      <p>The point of all this is that retrieval quality is now something you can put a number on, independent of the language model. Which is exactly what the next section depends on.</p>
+
+      <h2 id="grounding">Grounding and honest citations</h2>
+      <p>Once the right context is in hand, the prompt's job is narrow: answer <em>only</em> from the provided context, cite which chunk each claim came from, and abstain when the context doesn't cover the question. Abstention is a feature. A system that says "I don't have that information" is worth far more than one that confidently improvises.</p>
+      <ul>
+        <li>Pass chunks with stable IDs and require inline citations like <code>[3]</code> that map back to them.</li>
+        <li>Make "insufficient context" an explicit, allowed answer — and instrument how often it fires.</li>
+        <li>Render citations as links to the source so a human can verify in one click.</li>
+      </ul>
+
+      <h2 id="evaluation">The evaluation loop</h2>
+      <p>This is the part that separates a demo from a product. You cannot improve what you don't measure, and "it looked right when I tried it" is not measurement. Build a small evaluation set of real questions with known-good answers, and score every change against it on three axes:</p>
+      <ul>
+        <li><strong>Retrieval recall</strong> — did the right chunks make it into context at all?</li>
+        <li><strong>Faithfulness</strong> — is every claim in the answer supported by the retrieved context?</li>
+        <li><strong>Answer relevance</strong> — does it actually address what was asked?</li>
+      </ul>
+      <p>Run this in CI. When recall drops after a chunking tweak, you'll know before your users do. Over time the eval set becomes the most valuable artifact in the whole system — more than any prompt.</p>
+
+      <div class="callout"><span class="ic">▲</span><p>Log production queries that triggered "insufficient context" and feed the good ones back into your eval set. Your hardest real questions become your best regression tests.</p></div>
+
+      <h2 id="architecture">Putting it together</h2>
+      <p>Stacked up, the pipeline reads as a sequence of measurable stages rather than one opaque leap from question to answer:</p>
+      <pre><code><span class="c"># the shape of a pipeline that stays honest</span>
+chunks   = structure_aware_chunk(corpus)
+index    = build_hybrid_index(chunks)        <span class="c"># dense + lexical</span>
+hits     = rerank(index.search(query, k=<span class="s">30</span>))[:<span class="s">5</span>]
+answer   = generate(query, hits, cite=<span class="k">True</span>, allow_abstain=<span class="k">True</span>)
+score    = evaluate(answer, hits)            <span class="c"># recall · faithfulness · relevance</span></code></pre>
+      <p>None of these stages is exotic. The discipline is in keeping each one observable, so that when accuracy slips — and it will, as the corpus and the questions evolve — you can point at the stage that moved instead of rewriting the prompt and praying. That's the whole difference between a RAG demo and a RAG system you can trust.</p>
+
+      <hr />
+      <p style="color:var(--muted-2);font-size:15px">Thanks for reading. If you're working on something in this space, I'd genuinely like to hear about it — find me on the <a href="index.html#contact">contact section</a>.</p>
+    </article>
+
+    <aside class="toc" aria-label="Table of contents">
+      <div class="toc-title">On this page</div>
+      <ul>
+        <li><a href="#problem">Why demo RAG drifts</a></li>
+        <li><a href="#chunking">Chunking that respects meaning</a></li>
+        <li><a href="#retrieval">Retrieval you can measure</a></li>
+        <li><a href="#grounding">Grounding &amp; citations</a></li>
+        <li><a href="#evaluation">The evaluation loop</a></li>
+        <li><a href="#architecture">Putting it together</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <div class="article-foot">
+    <div class="share">
+      <span>Share this</span>
+      <button class="copy-btn" data-copy><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span class="lbl">Copy link</span></button>
+      <a class="copy-btn" style="text-decoration:none" href="https://twitter.com/intent/tweet?text=Designing%20RAG%20pipelines%20that%20stay%20accurate" target="_blank" rel="noopener">Share on X</a>
+      <a class="copy-btn" style="text-decoration:none;margin-left:0" href="Blog.html">← All posts</a>
+    </div>
+  </div>
+</div>
+
+<script src="blog.js"></script>
+</body>
+</html>

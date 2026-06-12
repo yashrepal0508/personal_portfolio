@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Blog — Yash Repal</title>
+<meta name="description" content="Notes on GenAI, agentic systems, RAG and cloud workflows by Yash Repal." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="blog.css" />
+</head>
+<body class="blog">
+
+<div class="progress-bar"></div>
+<div class="aurora"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
+<div class="stardust"></div>
+
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="mark">YR</span>Yash Repal</a>
+    <div class="nav-links">
+      <a href="index.html#about">About</a>
+      <a href="index.html#stack">Stack</a>
+      <a href="index.html#work">Work</a>
+      <a href="Blog.html" class="active">Blog</a>
+      <a class="nav-cta" href="index.html#contact">Let's talk</a>
+    </div>
+    <button class="menu-btn" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<div class="shell">
+  <header class="blog-hero" data-screen-label="Blog hero">
+    <div class="wrap">
+      <span class="sec-kicker reveal in">Writing · Notes · Field reports</span>
+      <h1 class="reveal in" data-d="1">The <span class="grad">Blog</span></h1>
+      <p class="reveal in" data-d="2">Working notes on building Generative &amp; Agentic AI — what holds up in production, what breaks, and the engineering in between.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="filterbar reveal">
+      <button class="filter-chip active" data-filter="all">All</button>
+      <button class="filter-chip" data-filter="RAG">RAG</button>
+      <button class="filter-chip" data-filter="Agents">Agents</button>
+      <button class="filter-chip" data-filter="LLMs">LLMs</button>
+      <button class="filter-chip" data-filter="Cloud">Cloud</button>
+    </div>
+
+    <div class="post-grid">
+      <!-- featured -->
+      <a class="post-card featured reveal" data-tilt data-tags="RAG,Agents" href="Article-RAG-Pipelines.html">
+        <div class="feat-visual"><span class="glyph">RAG</span></div>
+        <div>
+          <span class="badge-feat">★ Featured</span>
+          <div class="meta-row" style="margin-top:10px"><span class="tagpill">RAG</span><span>Jun 12, 2026</span><span>·</span><span>9 min read</span></div>
+          <h2>Designing RAG pipelines that actually stay accurate</h2>
+          <p class="excerpt">Most RAG demos look magical and quietly hallucinate in production. Here's the architecture I reach for — chunking that respects meaning, retrieval that's measured not vibed, and the evaluation loop that keeps answers grounded as your corpus grows.</p>
+          <span class="readmore">Read article →</span>
+        </div>
+      </a>
+
+      <!-- coming soon -->
+      <div class="post-card soon reveal" data-d="1" data-tags="Agents">
+        <div class="meta-row"><span class="tagpill">Agents</span><span>Coming soon</span></div>
+        <h3>What I learned building an MCP server for docs</h3>
+        <p class="excerpt">Turning documentation into a first-class tool for LLM agents via the Model Context Protocol — resource design, retrieval, and the gotchas nobody warns you about.</p>
+        <span class="readmore">In progress</span>
+      </div>
+
+      <div class="post-card soon reveal" data-d="2" data-tags="LLMs">
+        <div class="meta-row"><span class="tagpill">LLMs</span><span>Coming soon</span></div>
+        <h3>Recursive Language Models: reasoning past the context window</h3>
+        <p class="excerpt">A practical look at letting a model recursively call itself over long inputs — decomposing, summarizing, and re-aggregating context to reason far beyond a single window.</p>
+        <span class="readmore">In progress</span>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <span>© 2026 Yash Repal</span>
+      <span>GenAI · Agentic AI · Cloud Workflows</span>
+    </div>
+  </footer>
+</div>
+
+<script src="blog.js"></script>
+</body>
+</html>
