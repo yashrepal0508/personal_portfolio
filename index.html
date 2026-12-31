@@ -3,223 +3,243 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Yash Repal — GenAI · Agentic AI · Cloud Workflows</title>
-<meta name="description" content="Yash Repal — building production-grade Agentic AI, RAG systems and cloud workflows." />
+<title>Yash Repal — Senior Software Engineer, GenAI &amp; Agentic Systems</title>
+<meta name="description" content="Yash Repal is a Senior Software Engineer building LLM applications, AI agents and RAG systems from system design to production." />
+<meta property="og:title" content="Yash Repal — Senior Software Engineer, GenAI &amp; Agentic Systems" />
+<meta property="og:description" content="Yash Repal is a Senior Software Engineer building LLM applications, AI agents and RAG systems from system design to production." />
+<meta property="og:url" content="https://yashrepal.vercel.app/" />
+<meta property="og:image" content="https://yashrepal.vercel.app/assets/share.png" />
+<meta name="theme-color" content="#f8fafb" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="styles.css" />
+<script src="site.js"></script>
 </head>
-<body>
+<body data-page="home">
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- cosmic background -->
-<div class="aurora"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
-<canvas id="bg-canvas"></canvas>
-
-<!-- nav -->
-<nav>
-  <div class="nav-inner">
-    <a class="brand" href="#home"><span class="mark">YR</span>Yash Repal</a>
-    <div class="nav-links">
+<nav class="site-nav" aria-label="Main">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#home" aria-label="Home"><img src="assets/avatar.svg" alt="" width="40" height="40" /></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <div class="nav-links" id="menu">
       <a href="#about">About</a>
       <a href="#stack">Stack</a>
       <a href="#work">Work</a>
       <a href="#experience">Experience</a>
-      <a href="Blog.html">Blog</a>
+      <a href="Blog.html" data-spy="writing">Blog</a>
       <a class="nav-cta" href="#contact">Let's talk</a>
     </div>
-    <button class="menu-btn" aria-label="Menu">☰</button>
   </div>
 </nav>
 
-<div class="shell">
-
-  <!-- ============ HERO ============ -->
-  <section id="home" data-screen-label="Hero">
-    <div class="wrap">
-      <div class="hero-grid">
-        <div>
-          <span class="hero-eyebrow reveal in"><span class="pulse"></span>GenAI · Agentic AI · Cloud Workflows</span>
-          <h1 class="hero-title reveal in" data-d="1">Hi, I'm Yash.<br />I build <span class="grad hero-scramble" data-scramble="Intelligent systems">Intelligent systems</span>.</h1>
-          <p class="hero-sub reveal in" data-d="2">I build AI systems that solve real business problems — from agentic workflows and RAG pipelines to production-ready LLM applications.</p>
-          <div class="hero-btns reveal in" data-d="3">
-            <a class="btn primary" href="#work">View my work →</a>
-            <a class="btn ghost" href="#contact">Get in touch</a>
-          </div>
-          <div class="hero-meta reveal in" data-d="4">
-            <div class="m"><b>Agentic AI</b><span>Agents · Tools · MCP</span></div>
-            <div class="m"><b>RAG</b><span>Retrieval · Vectors</span></div>
-            <div class="m"><b>Production</b><span>FastAPI · Docker</span></div>
-          </div>
+<main id="main">
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <p class="hero-topics">Senior Software Engineer · GenAI &amp; Agentic Systems</p>
+        <h1 class="hero-title">Hi, I'm Yash.<br />I build <mark>Intelligent systems</mark>.</h1>
+        <p class="hero-sub">I build AI systems that solve real business problems — from agentic workflows and RAG pipelines to production-ready LLM applications.</p>
+        <div class="hero-btns">
+          <a class="btn primary" href="#work">View my work</a>
+          <a class="btn ghost" href="#contact">Get in touch</a>
         </div>
-        <div class="portrait-stage reveal in" data-d="2">
-          <canvas class="orbit-canvas" data-orbit></canvas>
-          <div class="portrait"><img src="assets/portrait.jpeg" alt="Yash Repal" /></div>
-          <div class="skill-chip" style="top:4%;left:0%">LangChain</div>
-          <div class="skill-chip" style="top:26%;right:-6%">RAG</div>
-          <div class="skill-chip" style="bottom:16%;right:2%">FastAPI</div>
-          <div class="skill-chip" style="bottom:2%;left:10%">Vector DBs</div>
-          <div class="skill-chip" style="top:50%;left:-8%">LLMs</div>
+      </div>
+      <div class="scene">
+        <svg class="figure" viewBox="0 0 520 548" role="img" aria-label="Illustration of Yash in round glasses and a navy sweater, in front of a wall of documents">
+          <g class="wall"><g class="doc" data-t="0" style="--i:0"><rect class="sheet" x="9" y="8" width="58" height="46" rx="4"/><rect class="ln" x="19" y="18" width="38" height="4" rx="2"/><rect class="ln" x="19" y="28" width="30" height="4" rx="2"/><rect class="ln" x="19" y="38" width="22" height="4" rx="2"/></g><g class="doc" data-t="1" style="--i:1"><rect class="sheet" x="83" y="8" width="58" height="46" rx="4"/><rect class="ln" x="93" y="18" width="30" height="4" rx="2"/><rect class="ln" x="93" y="28" width="38" height="4" rx="2"/><rect class="ln" x="93" y="38" width="26" height="4" rx="2"/></g><g class="doc" data-t="2" style="--i:2"><rect class="sheet" x="157" y="8" width="58" height="46" rx="4"/><rect class="ln" x="167" y="18" width="36" height="4" rx="2"/><rect class="ln" x="167" y="28" width="24" height="4" rx="2"/><rect class="ln" x="167" y="38" width="32" height="4" rx="2"/></g><g class="doc" data-t="3" style="--i:3"><rect class="sheet" x="231" y="8" width="58" height="46" rx="4"/><rect class="ln" x="241" y="18" width="38" height="4" rx="2"/><rect class="ln" x="241" y="28" width="30" height="4" rx="2"/><rect class="ln" x="241" y="38" width="22" height="4" rx="2"/></g><g class="doc" data-t="4" style="--i:4"><rect class="sheet" x="305" y="8" width="58" height="46" rx="4"/><rect class="ln" x="315" y="18" width="30" height="4" rx="2"/><rect class="ln" x="315" y="28" width="38" height="4" rx="2"/><rect class="ln" x="315" y="38" width="26" height="4" rx="2"/></g><g class="doc" data-t="2" style="--i:5"><rect class="sheet" x="379" y="8" width="58" height="46" rx="4"/><rect class="ln" x="389" y="18" width="36" height="4" rx="2"/><rect class="ln" x="389" y="28" width="24" height="4" rx="2"/><rect class="ln" x="389" y="38" width="32" height="4" rx="2"/></g><g class="doc" data-t="3" style="--i:6"><rect class="sheet" x="453" y="8" width="58" height="46" rx="4"/><rect class="ln" x="463" y="18" width="38" height="4" rx="2"/><rect class="ln" x="463" y="28" width="30" height="4" rx="2"/><rect class="ln" x="463" y="38" width="22" height="4" rx="2"/></g><g class="doc" data-t="4" style="--i:7"><rect class="sheet" x="9" y="68" width="58" height="46" rx="4"/><rect class="ln" x="19" y="78" width="30" height="4" rx="2"/><rect class="ln" x="19" y="88" width="38" height="4" rx="2"/><rect class="ln" x="19" y="98" width="26" height="4" rx="2"/></g><g class="doc" data-t="0" style="--i:8"><rect class="sheet" x="83" y="68" width="58" height="46" rx="4"/><rect class="ln" x="93" y="78" width="36" height="4" rx="2"/><rect class="ln" x="93" y="88" width="24" height="4" rx="2"/><rect class="ln" x="93" y="98" width="32" height="4" rx="2"/></g><g class="doc" data-t="1" style="--i:9"><rect class="sheet" x="157" y="68" width="58" height="46" rx="4"/><rect class="ln" x="167" y="78" width="38" height="4" rx="2"/><rect class="ln" x="167" y="88" width="30" height="4" rx="2"/><rect class="ln" x="167" y="98" width="22" height="4" rx="2"/></g><g class="doc" data-t="4" style="--i:10"><rect class="sheet" x="231" y="68" width="58" height="46" rx="4"/><rect class="ln" x="241" y="78" width="30" height="4" rx="2"/><rect class="ln" x="241" y="88" width="38" height="4" rx="2"/><rect class="ln" x="241" y="98" width="26" height="4" rx="2"/></g><g class="doc" data-t="0" style="--i:11"><rect class="sheet" x="305" y="68" width="58" height="46" rx="4"/><rect class="ln" x="315" y="78" width="36" height="4" rx="2"/><rect class="ln" x="315" y="88" width="24" height="4" rx="2"/><rect class="ln" x="315" y="98" width="32" height="4" rx="2"/></g><g class="doc" data-t="1" style="--i:12"><rect class="sheet" x="379" y="68" width="58" height="46" rx="4"/><rect class="ln" x="389" y="78" width="38" height="4" rx="2"/><rect class="ln" x="389" y="88" width="30" height="4" rx="2"/><rect class="ln" x="389" y="98" width="22" height="4" rx="2"/></g><g class="doc" data-t="2" style="--i:13"><rect class="sheet" x="453" y="68" width="58" height="46" rx="4"/><rect class="ln" x="463" y="78" width="30" height="4" rx="2"/><rect class="ln" x="463" y="88" width="38" height="4" rx="2"/><rect class="ln" x="463" y="98" width="26" height="4" rx="2"/></g><g class="doc" data-t="3" style="--i:14"><rect class="sheet" x="9" y="128" width="58" height="46" rx="4"/><rect class="ln" x="19" y="138" width="36" height="4" rx="2"/><rect class="ln" x="19" y="148" width="24" height="4" rx="2"/><rect class="ln" x="19" y="158" width="32" height="4" rx="2"/></g><g class="doc" data-t="1" style="--i:15"><rect class="sheet" x="83" y="128" width="58" height="46" rx="4"/><rect class="ln" x="93" y="138" width="38" height="4" rx="2"/><rect class="ln" x="93" y="148" width="30" height="4" rx="2"/><rect class="ln" x="93" y="158" width="22" height="4" rx="2"/></g><g class="doc" data-t="2" style="--i:16"><rect class="sheet" x="379" y="128" width="58" height="46" rx="4"/><rect class="ln" x="389" y="138" width="30" height="4" rx="2"/><rect class="ln" x="389" y="148" width="38" height="4" rx="2"/><rect class="ln" x="389" y="158" width="26" height="4" rx="2"/></g><g class="doc" data-t="3" style="--i:17"><rect class="sheet" x="453" y="128" width="58" height="46" rx="4"/><rect class="ln" x="463" y="138" width="36" height="4" rx="2"/><rect class="ln" x="463" y="148" width="24" height="4" rx="2"/><rect class="ln" x="463" y="158" width="32" height="4" rx="2"/></g><g class="doc" data-t="4" style="--i:18"><rect class="sheet" x="9" y="188" width="58" height="46" rx="4"/><rect class="ln" x="19" y="198" width="38" height="4" rx="2"/><rect class="ln" x="19" y="208" width="30" height="4" rx="2"/><rect class="ln" x="19" y="218" width="22" height="4" rx="2"/></g><g class="doc" data-t="0" style="--i:19"><rect class="sheet" x="83" y="188" width="58" height="46" rx="4"/><rect class="ln" x="93" y="198" width="30" height="4" rx="2"/><rect class="ln" x="93" y="208" width="38" height="4" rx="2"/><rect class="ln" x="93" y="218" width="26" height="4" rx="2"/></g><g class="doc" data-t="3" style="--i:20"><rect class="sheet" x="379" y="188" width="58" height="46" rx="4"/><rect class="ln" x="389" y="198" width="36" height="4" rx="2"/><rect class="ln" x="389" y="208" width="24" height="4" rx="2"/><rect class="ln" x="389" y="218" width="32" height="4" rx="2"/></g><g class="doc" data-t="4" style="--i:21"><rect class="sheet" x="453" y="188" width="58" height="46" rx="4"/><rect class="ln" x="463" y="198" width="38" height="4" rx="2"/><rect class="ln" x="463" y="208" width="30" height="4" rx="2"/><rect class="ln" x="463" y="218" width="22" height="4" rx="2"/></g><g class="doc" data-t="0" style="--i:22"><rect class="sheet" x="9" y="248" width="58" height="46" rx="4"/><rect class="ln" x="19" y="258" width="30" height="4" rx="2"/><rect class="ln" x="19" y="268" width="38" height="4" rx="2"/><rect class="ln" x="19" y="278" width="26" height="4" rx="2"/></g><g class="doc" data-t="1" style="--i:23"><rect class="sheet" x="83" y="248" width="58" height="46" rx="4"/><rect class="ln" x="93" y="258" width="36" height="4" rx="2"/><rect class="ln" x="93" y="268" width="24" height="4" rx="2"/><rect class="ln" x="93" y="278" width="32" height="4" rx="2"/></g><g class="doc" data-t="2" style="--i:24"><rect class="sheet" x="379" y="248" width="58" height="46" rx="4"/><rect class="ln" x="389" y="258" width="38" height="4" rx="2"/><rect class="ln" x="389" y="268" width="30" height="4" rx="2"/><rect class="ln" x="389" y="278" width="22" height="4" rx="2"/></g><g class="doc" data-t="" style="--i:25"><rect class="sheet" x="453" y="248" width="58" height="46" rx="4"/><rect class="ln" x="463" y="258" width="30" height="4" rx="2"/><rect class="ln" x="463" y="268" width="38" height="4" rx="2"/><rect class="ln" x="463" y="278" width="26" height="4" rx="2"/></g></g>
+          <g class="person"><path fill="#10202f" d="M226 338q34-20 68 0l-6 26h-56z"/><path fill="#a96d4a" d="M233 300h54v84h-54z"/><path fill="#8f583a" opacity=".55" d="M233 322q27 30 54 0v12q-27 28-54 0z"/><path class="c-knit" d="M224 338C206 354 176 360 152 370C138 376 132 390 136 408L152 548H368L384 408C388 390 382 376 368 370C344 360 314 354 296 338Q260 392 224 338Z"/><g transform="translate(222 440)"><rect width="76" height="84" rx="3" fill="#a9cfe0"/><path fill="#7fb0c6" d="M0 62q20-16 38-6t38-4v32H0z"/><path fill="#1b3147" d="M33 84V34l5-14 5 14v50zM23 0h4v84h-4zM49 0h4v84h-4z"/></g><g fill="none" stroke="#33506b" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M168 430q10 12 24 14M352 430q-10 12-24 14M166 470q8 8 18 10M354 470q-8 8-18 10"/></g><path fill="none" stroke="#33506b" stroke-width="10" stroke-linecap="round" d="M225 340Q260 392 295 340"/><path fill="none" stroke="#1b3147" stroke-width="54" stroke-linecap="round" stroke-linejoin="round" d="M158 400L84 556"/><path fill="none" stroke="#3d5b77" stroke-width="3" stroke-linecap="round" d="M184 408L122 540"/><path fill="none" stroke="#1b3147" stroke-width="54" stroke-linecap="round" stroke-linejoin="round" d="M362 400L436 556"/><path fill="none" stroke="#3d5b77" stroke-width="3" stroke-linecap="round" d="M336 408L398 540"/><g class="head" transform="translate(20 62)"><ellipse class="c-skin" cx="177" cy="196" rx="11" ry="17"/><ellipse class="c-skin" cx="303" cy="196" rx="11" ry="17"/><path class="c-skin" d="M180 122h120v80c-2 44-32 74-60 74s-58-30-60-74z"/><path class="c-hair" d="M176 172c-4-30 6-52 64-52s68 22 64 52l-7 2c-1-18-6-28-14-32-20 6-66 6-86 0-8 4-13 14-14 32z"/><circle class="c-hair" cx="181" cy="146" r="20"/><circle class="c-hair" cx="186" cy="122" r="23"/><circle class="c-hair" cx="204" cy="102" r="25"/><circle class="c-hair" cx="230" cy="90" r="27"/><circle class="c-hair" cx="258" cy="91" r="26"/><circle class="c-hair" cx="281" cy="104" r="24"/><circle class="c-hair" cx="296" cy="124" r="22"/><circle class="c-hair" cx="301" cy="147" r="18"/><circle class="c-hair" cx="212" cy="122" r="24"/><circle class="c-hair" cx="242" cy="116" r="28"/><circle class="c-hair" cx="270" cy="122" r="24"/><g fill="none" stroke="#4b4a5c" stroke-width="3" stroke-linecap="round"><path d="M196 108q8-14 22-10"/><path d="M226 92q12-12 26-2"/><path d="M262 98q14-6 20 8"/><path d="M188 134q2-12 14-14"/><path d="M214 124q10-14 24-6"/><path d="M252 118q14-10 24 4"/><path d="M286 130q10 0 10 12"/></g><g class="brows" fill="none" stroke="#1d1b24" stroke-width="5.5" stroke-linecap="round"><path d="M195 166q15-9 31-3"/><path d="M254 163q16-6 31 3"/></g><g class="lids"><ellipse fill="#fff" cx="211" cy="197" rx="12" ry="8.5"/><ellipse fill="#fff" cx="269" cy="197" rx="12" ry="8.5"/><g class="pupils" transform="translate(0 0)"><circle fill="#1d1b24" cx="211" cy="197" r="6.8"/><circle fill="#1d1b24" cx="269" cy="197" r="6.8"/><circle fill="#fff" cx="213" cy="195" r="1.8"/><circle fill="#fff" cx="271" cy="195" r="1.8"/></g></g><g fill="none" stroke="#1d1b24" stroke-width="4.5"><circle cx="211" cy="197" r="25" fill="#fff" fill-opacity=".16"/><circle cx="269" cy="197" r="25" fill="#fff" fill-opacity=".16"/><path d="M236 194q4-4 8 0M186 193l-9-3M294 193l9-3"/></g><path fill="none" stroke="#a96d4a" stroke-width="4" stroke-linecap="round" d="M239 206q-6 17 4 18"/><path fill="#8a5237" opacity=".35" d="M222 236q18-9 36 0q-18-3-36 0z"/><path fill="#fff" stroke="#7d3f2b" stroke-width="3" stroke-linejoin="round" d="M219 243q21 6 42 0q-6 17-21 17t-21-17z"/></g></g>
+        </svg>
+        <div class="hold">
+          <div class="answer" aria-live="polite"><b>RAG</b><p>Grounding models in your data, accurately.</p></div>
+          <svg viewBox="0 0 520 548" aria-hidden="true"><path fill="none" stroke="#1b3147" stroke-width="54" stroke-linecap="round" stroke-linejoin="round" d="M66 580L84 510M454 580L436 510"/><path fill="none" stroke="#33506b" stroke-width="12" stroke-linecap="round" d="M65 498L105 507M455 498L415 507"/><g transform="translate(94 470) scale(1 1)"><rect class="c-skin" x="-20" y="-30" width="40" height="62" rx="19"/><rect class="c-skin" x="6" y="-28" width="36" height="14" rx="7" stroke="#a96d4a" stroke-width="1.5"/><rect class="c-skin" x="6" y="-13" width="36" height="14" rx="7" stroke="#a96d4a" stroke-width="1.5"/><rect class="c-skin" x="6" y="2" width="36" height="14" rx="7" stroke="#a96d4a" stroke-width="1.5"/><rect class="c-skin" x="6" y="17" width="36" height="14" rx="7" stroke="#a96d4a" stroke-width="1.5"/></g><g transform="translate(426 470) scale(-1 1)"><rect class="c-skin" x="-20" y="-30" width="40" height="62" rx="19"/><rect class="c-skin" x="6" y="-28" width="36" height="14" rx="7" stroke="#a96d4a" stroke-width="1.5"/><rect class="c-skin" x="6" y="-13" width="36" height="14" rx="7" stroke="#a96d4a" stroke-width="1.5"/><rect class="c-skin" x="6" y="2" width="36" height="14" rx="7" stroke="#a96d4a" stroke-width="1.5"/><rect class="c-skin" x="6" y="17" width="36" height="14" rx="7" stroke="#a96d4a" stroke-width="1.5"/></g></svg>
         </div>
       </div>
     </div>
-    <div class="scroll-cue">Scroll<span class="line"></span></div>
   </section>
+  <div class="wrap hero-strip">
+    <div class="focus">
+      <div><b>Agentic AI</b><span>Agents · Tools · MCP</span></div>
+      <div><b>RAG</b><span>Retrieval · Vectors</span></div>
+      <div><b>Cloud</b><span>AWS · GCP</span></div>
+    </div>
+    <div class="pick" role="group" aria-label="Topics"><button type="button" data-topic="0" data-text="Orchestrating reasoning, tools and multi-step workflows." aria-pressed="false">LangChain</button><button type="button" data-topic="1" data-text="Grounding models in your data, accurately." aria-pressed="true">RAG</button><button type="button" data-topic="2" data-text="Fast, typed services that expose AI to the world." aria-pressed="false">FastAPI</button><button type="button" data-topic="3" data-text="Design retrieval systems with embeddings and vector stores." aria-pressed="false">Vector DBs</button><button type="button" data-topic="4" data-text="Turning frontier models into dependable products — not demos." aria-pressed="false">LLMs</button></div>
+  </div>
 
-  <!-- ============ ABOUT ============ -->
-  <section id="about" data-screen-label="About">
-    <div class="wrap">
-      <div class="sec-head reveal"><span class="sec-kicker">01 — About</span><h2 class="sec-title">Who I am</h2><span class="sec-line"></span></div>
-      <div class="about-grid">
-        <p class="about-lead reveal">A builder in <em>GenAI &amp; agentic systems</em>, turning frontier models into dependable products — not demos.</p>
-        <div class="about-body reveal" data-d="1">
-          <p>I'm an AI Engineer focused on building production-ready GenAI systems. My work spans agentic workflows, Retrieval-Augmented Generation (RAG), evaluation pipelines, MCP integrations, and backend infrastructure that makes AI applications reliable at scale.</p>
+  <section class="sec sun" id="about" style="--tab-x:0">
+    <div class="wrap sec-grid">
+      <a class="tab" href="#about">01 — About</a>
+      <h2 class="sec-title">Who I am</h2>
+      <div>
+        <p class="about-lead">A builder in <mark>GenAI &amp; agentic systems</mark>, turning frontier models into dependable products — not demos.</p>
+        <div class="about-body">
+          <p>I'm a Senior Software Engineer with around 3 years of experience, focused on building LLM applications from system design to production. My work spans agentic workflows, Retrieval-Augmented Generation (RAG), evaluation pipelines, MCP integrations, and backend infrastructure that makes AI applications reliable at scale.</p>
           <p>I enjoy solving the difficult engineering challenges behind AI products—context management, retrieval quality, observability, evaluation, latency optimization, and system reliability.</p>
-          <div class="about-tags">
-            <span>Agentic AI</span><span>RAG</span><span>Prompt Design</span><span>LLM Eval</span><span>MCP</span><span>Cloud Workflows</span><span>Python</span>
-          </div>
+          <ul class="plain-list"><li>Agentic AI</li><li>RAG</li><li>Prompt Design</li><li>LLM Eval</li><li>MCP</li><li>Cloud Workflows</li><li>Python</li></ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ STACK ============ -->
-  <section id="stack" data-screen-label="Stack">
-    <div class="wrap">
-      <div class="sec-head reveal"><span class="sec-kicker">02 — Toolkit</span><h2 class="sec-title">Tech stack</h2><span class="sec-line"></span></div>
-      <div class="stack-grid">
-        <div class="stack-card reveal">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></div>
-          <h3>Agents &amp; LLMs</h3>
-          <p class="desc">Orchestrating reasoning, tools and multi-step workflows.</p>
-          <div class="chips"><span>LangChain</span><span>LlamaIndex</span><span>OpenAI</span><span>Groq</span><span>HuggingFace</span><span>MCP</span><span>Prompt Eng.</span></div>
+  <section class="sec plain" id="stack" style="--tab-x:1">
+    <div class="wrap sec-grid">
+      <a class="tab" href="#stack">02 — Toolkit</a>
+      <h2 class="sec-title">Tech stack</h2>
+      <div>
+        <div class="stack-row" data-reveal>
+          <div><h3>LLMs &amp; Agents</h3><p>Orchestrating reasoning, tools and multi-step workflows.</p></div>
+          <ul class="plain-list"><li>Agentic workflows</li><li>Tool calling</li><li>MCP</li><li>LLM evaluation</li><li>LangChain</li><li>LangGraph</li><li>Strands Agents</li><li>LangSmith</li></ul>
         </div>
-        <div class="stack-card reveal" data-d="1">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.66 3.58 3 8 3s8-1.34 8-3V6M4 12v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg></div>
-          <h3>RAG &amp; Retrieval</h3>
-          <p class="desc">Grounding models in your data, accurately.</p>
-          <div class="chips"><span>FAISS</span><span>Pinecone</span><span>Embeddings</span><span>Chunking</span><span>Rerankers</span><span>Hybrid Search</span></div>
+        <div class="stack-row" data-reveal>
+          <div><h3>Models</h3><p>Picking the right model for the job.</p></div>
+          <ul class="plain-list"><li>Gemini (Vertex AI)</li><li>GPT-OSS (Bedrock)</li><li>OpenAI</li><li>Groq</li></ul>
         </div>
-        <div class="stack-card reveal" data-d="2">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div>
-          <h3>Backend &amp; APIs</h3>
-          <p class="desc">Fast, typed services that expose AI to the world.</p>
-          <div class="chips"><span>Python</span><span>FastAPI</span><span>REST</span><span>WebSockets</span><span>Pydantic</span><span>SQL</span></div>
+        <div class="stack-row" data-reveal>
+          <div><h3>RAG &amp; Retrieval</h3><p>Grounding models in your data, accurately.</p></div>
+          <ul class="plain-list"><li>Pinecone</li><li>pgvector</li><li>Embeddings</li><li>Chunking</li><li>Hybrid search</li><li>Re-ranking</li></ul>
         </div>
-        <div class="stack-card reveal" data-d="3">
-          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05M12 22.08V12"/></svg></div>
-          <h3>Infra &amp; MLOps</h3>
-          <p class="desc">Packaging, deploying and observing models in prod.</p>
-          <div class="chips"><span>Docker</span><span>AWS</span><span>GCP</span><span>Git / CI</span><span>Linux</span></div>
+        <div class="stack-row" data-reveal>
+          <div><h3>Backend &amp; Data</h3><p>Fast, typed services that expose AI to the world.</p></div>
+          <ul class="plain-list"><li>Python</li><li>TypeScript</li><li>FastAPI</li><li>REST APIs</li><li>PostgreSQL</li></ul>
+        </div>
+        <div class="stack-row" data-reveal>
+          <div><h3>Cloud &amp; Tools</h3><p>Packaging, deploying and observing models in prod.</p></div>
+          <ul class="plain-list"><li>AWS</li><li>Bedrock AgentCore</li><li>ECS Fargate</li><li>Step Functions</li><li>GCP</li><li>Cloud Run</li><li>Terraform</li><li>Docker</li></ul>
+        </div>
+        <div class="stack-row" data-reveal>
+          <div><h3>Frontend</h3><p>Interfaces that put AI in front of people.</p></div>
+          <ul class="plain-list"><li>React</li><li>TanStack Start</li><li>Clerk</li></ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ WORK ============ -->
-  <section id="work" data-screen-label="Work">
-    <div class="wrap">
-      <div class="sec-head reveal"><span class="sec-kicker">03 — Selected work</span><h2 class="sec-title">Featured projects</h2><span class="sec-line"></span></div>
-
-      <div class="proj-feature">
-        <article class="proj-card reveal" data-tilt>
-          <div class="proj-no">001</div>
-          <span class="ptag">Agentic infra · MCP</span>
-          <h3>MCP Docs Server</h3>
-          <p>A Model Context Protocol server that turns documentation into a first-class tool for LLM agents — exposing searchable docs as MCP resources so assistants can retrieve, cite, and reason over up-to-date references in context.</p>
-          <div class="proj-stack"><span>Python</span><span>MCP</span><span>RAG</span><span>Embeddings</span><span>FastAPI</span></div>
-          <div class="proj-links">
-            <a href="https://github.com/yashrepal0508/mcp-docs-server" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>View source</a>
+  <section class="sec coral" id="work" style="--tab-x:2">
+    <div class="wrap sec-grid">
+      <a class="tab" href="#work">03 — Selected work</a>
+      <h2 class="sec-title">Featured projects</h2>
+      <div>
+        <article class="project" data-reveal>
+          <div>
+            <div class="meta"><span>001</span><span>Agentic infra · MCP</span></div>
+            <h3>MCP Docs Server</h3>
+            <p>A Model Context Protocol server that gives LLMs live AI library docs through a <code>get_docs</code> tool. It searches with Serper and extracts clean text with Trafilatura, so answers rely on current documentation and link back to their sources.</p>
+            <ul class="plain-list"><li>Python</li><li>MCP</li><li>FastMCP</li><li>Serper</li><li>Trafilatura</li></ul>
+            <a class="link" href="https://github.com/yashrepal0508/mcp-docs-server" target="_blank" rel="noopener">View source</a>
           </div>
+          <div class="diagram"><svg viewBox="0 0 200 150" role="img" aria-label="Documents pass through a server, and one cited passage reaches the agent"><rect class="d-paper" x="0" y="4" width="50" height="42" rx="1.5"/><rect class="d-soft" x="8" y="13" width="34" height="4" rx="1.5"/><rect class="d-soft" x="8" y="23" width="26" height="4" rx="1.5"/><rect class="d-soft" x="8" y="33" width="30" height="4" rx="1.5"/><rect class="d-paper" x="0" y="54" width="50" height="42" rx="1.5"/><rect class="d-soft" x="8" y="63" width="34" height="4" rx="1.5"/><rect class="d-accent" x="8" y="73" width="26" height="4" rx="1.5" data-hit/><rect class="d-soft" x="8" y="83" width="30" height="4" rx="1.5"/><rect class="d-paper" x="0" y="104" width="50" height="42" rx="1.5"/><rect class="d-soft" x="8" y="113" width="34" height="4" rx="1.5"/><rect class="d-soft" x="8" y="123" width="26" height="4" rx="1.5"/><rect class="d-soft" x="8" y="133" width="30" height="4" rx="1.5"/><path class="d-line" d="M50 25H68V125H50M50 75H84M116 75H136"/><rect class="d-ink" x="84" y="59" width="32" height="32" rx="1.5"/><rect class="d-paper" x="136" y="35" width="64" height="80" rx="1.5"/><rect class="d-soft" x="146" y="50" width="44" height="5" rx="1.5" data-grow style="--i:0"/><rect class="d-soft" x="146" y="64" width="36" height="5" rx="1.5" data-grow style="--i:1"/><rect class="d-accent" x="146" y="78" width="44" height="5" rx="1.5" data-grow style="--i:2"/><rect class="d-soft" x="146" y="92" width="30" height="5" rx="1.5" data-grow style="--i:3"/><rect class="d-accent" x="50" y="72" width="14" height="6" rx="1.5" data-packet/></svg></div>
         </article>
-
-        <article class="proj-card reveal" data-d="1" data-tilt>
-          <div class="proj-no">002</div>
-          <span class="ptag">LLM research · Long context</span>
-          <h3>RLM Implementation</h3>
-          <p>A hands-on implementation of Recursive Language Models — a strategy where a model recursively calls itself over chunks of an arbitrarily long input, decomposing and re-aggregating context to reason far beyond a single window.</p>
-          <div class="proj-stack"><span>Python</span><span>LLMs</span><span>Recursion</span><span>Long Context</span></div>
-          <div class="proj-links">
-            <a href="https://github.com/yashrepal0508/rlm-implementation" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>View source</a>
+        <article class="project" data-reveal>
+          <div>
+            <div class="meta"><span>002</span><span>LLM research · Long context</span></div>
+            <h3>RLM Implementation</h3>
+            <p>A hands-on implementation of Recursive Language Models: a multi-agent reasoning system that splits complex tasks across context-isolated sub-agents in a Thought–Action–Observation loop. Runs on Groq, OpenAI, Gemini or local Ollama models.</p>
+            <ul class="plain-list"><li>Python</li><li>LLMs</li><li>Multi-agent</li><li>Recursion</li><li>Context isolation</li></ul>
+            <a class="link" href="https://github.com/yashrepal0508/rlm-implementation" target="_blank" rel="noopener">View source</a>
           </div>
+          <div class="diagram"><svg viewBox="0 0 200 150" role="img" aria-label="One complex task splits into smaller sub-tasks at each level, then recombines into a single answer"><rect class="d-ink" x="0.0" y="0" width="200.0" height="13" rx="1.5" data-level style="--i:0"/><rect class="d-ink" x="0.0" y="23" width="97.0" height="13" rx="1.5" data-level style="--i:1"/><rect class="d-ink" x="103.0" y="23" width="97.0" height="13" rx="1.5" data-level style="--i:1"/><rect class="d-soft" x="0.0" y="46" width="45.5" height="13" rx="1.5" data-level style="--i:2"/><rect class="d-soft" x="51.5" y="46" width="45.5" height="13" rx="1.5" data-level style="--i:2"/><rect class="d-soft" x="103.0" y="46" width="45.5" height="13" rx="1.5" data-level style="--i:2"/><rect class="d-soft" x="154.5" y="46" width="45.5" height="13" rx="1.5" data-level style="--i:2"/><rect class="d-soft" x="0.0" y="69" width="19.8" height="13" rx="1.5" data-level style="--i:3"/><rect class="d-soft" x="25.8" y="69" width="19.8" height="13" rx="1.5" data-level style="--i:3"/><rect class="d-soft" x="51.5" y="69" width="19.8" height="13" rx="1.5" data-level style="--i:3"/><rect class="d-soft" x="77.2" y="69" width="19.8" height="13" rx="1.5" data-level style="--i:3"/><rect class="d-soft" x="103.0" y="69" width="19.8" height="13" rx="1.5" data-level style="--i:3"/><rect class="d-soft" x="128.8" y="69" width="19.8" height="13" rx="1.5" data-level style="--i:3"/><rect class="d-soft" x="154.5" y="69" width="19.8" height="13" rx="1.5" data-level style="--i:3"/><rect class="d-soft" x="180.2" y="69" width="19.8" height="13" rx="1.5" data-level style="--i:3"/><rect class="d-soft" x="0.0" y="92" width="45.5" height="13" rx="1.5" data-level style="--i:4"/><rect class="d-soft" x="51.5" y="92" width="45.5" height="13" rx="1.5" data-level style="--i:4"/><rect class="d-soft" x="103.0" y="92" width="45.5" height="13" rx="1.5" data-level style="--i:4"/><rect class="d-soft" x="154.5" y="92" width="45.5" height="13" rx="1.5" data-level style="--i:4"/><rect class="d-soft" x="0.0" y="115" width="97.0" height="13" rx="1.5" data-level style="--i:5"/><rect class="d-soft" x="103.0" y="115" width="97.0" height="13" rx="1.5" data-level style="--i:5"/><rect class="d-accent" x="60" y="137" width="80" height="13" rx="1.5" data-level style="--i:7"/></svg></div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- ============ EXPERIENCE ============ -->
-  <section id="experience" data-screen-label="Practice">
-    <div class="wrap">
-      <div class="sec-head reveal"><span class="sec-kicker">04 — Practice</span><h2 class="sec-title">What I do</h2><span class="sec-line"></span></div>
-      <div class="xp-item reveal">
-        <div class="xp-when">Now</div>
-        <div class="xp-role">
-          <h3>Generative &amp; Agentic AI</h3>
-          <div class="co">GenAI · RAG · Cloud Workflows</div>
-          <ul>
-            <li>Build and ship Generative-AI features end to end — from agent design and RAG pipelines to the APIs that serve them.</li>
-            <li>Design retrieval systems with embeddings and vector stores to ground LLM responses in private knowledge bases.</li>
-            <li>Build reliable tool-use and prompt strategies, with evaluation loops to keep outputs accurate and safe.</li>
-          </ul>
+  <section class="sec mint" id="experience" style="--tab-x:3">
+    <div class="wrap sec-grid">
+      <a class="tab" href="#experience">04 — Practice</a>
+      <h2 class="sec-title">Experience &amp; education</h2>
+      <div>
+        <div class="role" data-reveal>
+          <div class="meta"><span>Jul 2026 –</span><span>Present</span></div>
+          <div>
+            <h3>Senior Software Engineer</h3>
+            <p class="co">Posit Source Technologies, Pune · Full-time</p>
+            <ul>
+              <li>Lead development of AI and platform projects for clients, from system design to deployment.</li>
+              <li>Lead a team building AI agents on AWS with Amazon Bedrock AgentCore.</li>
+              <li>Keep agents safe by enforcing limits in code and asking a person to approve risky actions.</li>
+              <li>Take AI products from prototype to live on Google Cloud, and cut response times with context caching.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="role" data-reveal>
+          <div class="meta"><span>Jul 2024 –</span><span>Jun 2026</span></div>
+          <div>
+            <h3>Software Engineer</h3>
+            <p class="co">Posit Source Technologies, Pune · Full-time</p>
+            <ul>
+              <li>Built LLM applications for clients, mainly production RAG assistants with LangChain, Pinecone and FastAPI.</li>
+              <li>Cut response times through multi-level caching and a reworked retrieval pipeline.</li>
+              <li>Set up LangSmith monitoring for latency, retrieval scores and token usage.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="role" data-reveal>
+          <div class="meta"><span>Jan 2024 –</span><span>Jun 2024</span></div>
+          <div>
+            <h3>Software Engineer Intern</h3>
+            <p class="co">Posit Source Technologies, Pune · Internship</p>
+            <ul>
+              <li>Built full-stack modules for an HR management system with React and FastAPI, including role-based access control and REST APIs.</li>
+              <li>Converted to a full-time role after six months.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="role" data-reveal>
+          <div class="meta"><span>Jul 2020 –</span><span>May 2024</span></div>
+          <div>
+            <h3>B.Tech in Computer Science</h3>
+            <p class="co">Solapur University · CGPA 9.43 / 10</p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ BLOG ============ -->
-  <section id="writing" data-screen-label="Blog">
-    <div class="wrap">
-      <div class="sec-head reveal"><span class="sec-kicker">05 — Blogs</span><h2 class="sec-title">Blog</h2><span class="sec-line"></span></div>
-      <div class="writing-list">
-        <a class="post reveal" href="Article-RAG-Pipelines.html">
-          <span class="date">Jun 2026</span>
-          <h4>Designing RAG pipelines that actually stay accurate</h4>
-          <span class="tag">RAG</span>
-          <span class="arrow">↗</span>
-        </a>
-        <a class="post reveal" data-d="1" href="Blog.html">
-          <span class="date">Coming soon</span>
-          <h4>What I learned building an MCP server for docs</h4>
-          <span class="tag">Agents</span>
-          <span class="arrow">↗</span>
-        </a>
-        <a class="post reveal" data-d="2" href="Blog.html">
-          <span class="date">Coming soon</span>
-          <h4>Recursive Language Models: reasoning past the context window</h4>
-          <span class="tag">LLMs</span>
-          <span class="arrow">↗</span>
-        </a>
-      </div>
-      <p class="writing-note reveal"><a href="Blog.html" style="color:var(--cyan)">Read all posts on the blog →</a></p>
-    </div>
-  </section>
-
-  <!-- ============ CONTACT ============ -->
-  <section id="contact" data-screen-label="Contact">
-    <div class="wrap">
-      <div class="contact-box reveal">
-        <h2>Let's build something <span class="grad-2">intelligent</span>.</h2>
-        <p>Open to collaborations, interesting GenAI problems, and good conversations. Reach out on any channel.</p>
-        <div class="contact-cta"><a class="btn primary" href="mailto:yashrepal0508@gmail.com">Say hello →</a></div>
-        <div class="socials">
-          <a href="https://github.com/yashrepal0508" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>GitHub</a>
-          <a href="https://www.linkedin.com/in/yash-repal-bb035220a/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.8 0 0 .77 0 1.73v20.54C0 23.22.8 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
-          <a href="https://x.com/RepalYash" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M18.24 2h3.31l-7.23 8.26L22.5 22h-6.6l-5.18-6.77L4.8 22H1.49l7.73-8.84L1.5 2h6.77l4.68 6.19L18.24 2zm-1.16 18h1.83L7.01 3.9H5.04L17.08 20z"/></svg>X / Twitter</a>
+  <section class="sec plain" id="writing" style="--tab-x:4">
+    <div class="wrap sec-grid">
+      <a class="tab" href="#writing">05 — Blogs</a>
+      <h2 class="sec-title">Blog</h2>
+      <div>
+        <div class="post-list">
+          <a class="post" href="Article-RAG-Pipelines.html" data-reveal><span class="meta">Jun 2026</span><h3>Designing RAG pipelines that actually stay accurate</h3><span class="meta">RAG</span></a>
+          <a class="post" href="Blog.html" data-reveal><span class="meta">Coming soon</span><h3>What I learned building an MCP server for docs</h3><span class="meta">Agents</span></a>
+          <a class="post" href="Blog.html" data-reveal><span class="meta">Coming soon</span><h3>Recursive Language Models: reasoning past the context window</h3><span class="meta">LLMs</span></a>
         </div>
+        <a class="link" href="Blog.html">Read all posts on the blog</a>
       </div>
     </div>
   </section>
 
-  <footer>
-    <div class="wrap foot-inner">
-      <span>© 2026 Yash Repal</span>
-      <span>GenAI · Agentic AI · Cloud Workflows</span>
+</main>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+    <h2>Let's build something intelligent.</h2>
+    <p>Open to collaborations, interesting GenAI problems, and good conversations. Reach out on any channel.</p>
+    <div class="contact-row">
+      <a class="btn primary" href="mailto:yashrepal0508@gmail.com">Say hello</a>
+      <a class="link" href="https://github.com/yashrepal0508" target="_blank" rel="noopener">GitHub</a>
+      <a class="link" href="https://www.linkedin.com/in/yash-repal-bb035220a/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="link" href="https://x.com/RepalYash" target="_blank" rel="noopener">X / Twitter</a>
     </div>
-  </footer>
+    </div>
+    <svg class="figure waver" viewBox="0 0 560 548" role="img" aria-label="Illustration of Yash waving">
+        <g class="person"><path fill="#10202f" d="M226 338q34-20 68 0l-6 26h-56z"/><path fill="#a96d4a" d="M233 300h54v84h-54z"/><path fill="#8f583a" opacity=".55" d="M233 322q27 30 54 0v12q-27 28-54 0z"/><path class="c-knit" d="M224 338C206 354 176 360 152 370C138 376 132 390 136 408L152 548H368L384 408C388 390 382 376 368 370C344 360 314 354 296 338Q260 392 224 338Z"/><g transform="translate(222 440)"><rect width="76" height="84" rx="3" fill="#a9cfe0"/><path fill="#7fb0c6" d="M0 62q20-16 38-6t38-4v32H0z"/><path fill="#1b3147" d="M33 84V34l5-14 5 14v50zM23 0h4v84h-4zM49 0h4v84h-4z"/></g><g fill="none" stroke="#33506b" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M168 430q10 12 24 14M352 430q-10 12-24 14M166 470q8 8 18 10M354 470q-8 8-18 10"/></g><path fill="none" stroke="#33506b" stroke-width="10" stroke-linecap="round" d="M225 340Q260 392 295 340"/><path fill="none" stroke="#1b3147" stroke-width="54" stroke-linecap="round" stroke-linejoin="round" d="M158 400C140 446 134 500 136 580"/><path fill="none" stroke="#3d5b77" stroke-width="3" stroke-linecap="round" d="M186 424C172 460 165 502 164 548"/>
+          <path fill="none" stroke="#1b3147" stroke-width="54" stroke-linecap="round" stroke-linejoin="round" d="M362 400L446 490"/>
+          <g class="wave"><g transform="translate(486 300) rotate(12)"><path class="c-skin" d="M-19 0h40v68h-34z"/><rect class="c-skin" x="-28" y="-14" width="56" height="58" rx="20"/><rect class="c-skin" x="-28.0" y="-38" width="13" height="46" rx="6.5" stroke="#a96d4a" stroke-width="1.5"/><rect class="c-skin" x="-13.7" y="-50" width="13" height="58" rx="6.5" stroke="#a96d4a" stroke-width="1.5"/><rect class="c-skin" x="0.6" y="-48" width="13" height="56" rx="6.5" stroke="#a96d4a" stroke-width="1.5"/><rect class="c-skin" x="14.9" y="-34" width="13" height="42" rx="6.5" stroke="#a96d4a" stroke-width="1.5"/><rect class="c-skin" x="-30" y="-13" width="56" height="26" rx="8"/><path class="c-skin" stroke="#a96d4a" stroke-width="1.5" d="M-26 30C-40 18-50 4-47-5C-43-13-34-7-31 0C-28 8-24 10-20 12"/></g><path fill="none" stroke="#1b3147" stroke-width="54" stroke-linecap="round" stroke-linejoin="round" d="M446 490L474 386"/><path fill="none" stroke="#33506b" stroke-width="12" stroke-linecap="round" d="M459 358L499 369"/></g>
+          <path fill="none" stroke="#3d5b77" stroke-width="3" stroke-linecap="round" d="M346 420L404 486"/>
+          <g class="head" transform="translate(20 62)"><ellipse class="c-skin" cx="177" cy="196" rx="11" ry="17"/><ellipse class="c-skin" cx="303" cy="196" rx="11" ry="17"/><path class="c-skin" d="M180 122h120v80c-2 44-32 74-60 74s-58-30-60-74z"/><path class="c-hair" d="M176 172c-4-30 6-52 64-52s68 22 64 52l-7 2c-1-18-6-28-14-32-20 6-66 6-86 0-8 4-13 14-14 32z"/><circle class="c-hair" cx="181" cy="146" r="20"/><circle class="c-hair" cx="186" cy="122" r="23"/><circle class="c-hair" cx="204" cy="102" r="25"/><circle class="c-hair" cx="230" cy="90" r="27"/><circle class="c-hair" cx="258" cy="91" r="26"/><circle class="c-hair" cx="281" cy="104" r="24"/><circle class="c-hair" cx="296" cy="124" r="22"/><circle class="c-hair" cx="301" cy="147" r="18"/><circle class="c-hair" cx="212" cy="122" r="24"/><circle class="c-hair" cx="242" cy="116" r="28"/><circle class="c-hair" cx="270" cy="122" r="24"/><g fill="none" stroke="#4b4a5c" stroke-width="3" stroke-linecap="round"><path d="M196 108q8-14 22-10"/><path d="M226 92q12-12 26-2"/><path d="M262 98q14-6 20 8"/><path d="M188 134q2-12 14-14"/><path d="M214 124q10-14 24-6"/><path d="M252 118q14-10 24 4"/><path d="M286 130q10 0 10 12"/></g><g class="brows" fill="none" stroke="#1d1b24" stroke-width="5.5" stroke-linecap="round"><path d="M195 166q15-9 31-3"/><path d="M254 163q16-6 31 3"/></g><g class="lids"><ellipse fill="#fff" cx="211" cy="197" rx="12" ry="8.5"/><ellipse fill="#fff" cx="269" cy="197" rx="12" ry="8.5"/><g class="pupils" transform="translate(0 0)"><circle fill="#1d1b24" cx="211" cy="197" r="6.8"/><circle fill="#1d1b24" cx="269" cy="197" r="6.8"/><circle fill="#fff" cx="213" cy="195" r="1.8"/><circle fill="#fff" cx="271" cy="195" r="1.8"/></g></g><g fill="none" stroke="#1d1b24" stroke-width="4.5"><circle cx="211" cy="197" r="25" fill="#fff" fill-opacity=".16"/><circle cx="269" cy="197" r="25" fill="#fff" fill-opacity=".16"/><path d="M236 194q4-4 8 0M186 193l-9-3M294 193l9-3"/></g><path fill="none" stroke="#a96d4a" stroke-width="4" stroke-linecap="round" d="M239 206q-6 17 4 18"/><path fill="#8a5237" opacity=".35" d="M222 236q18-9 36 0q-18-3-36 0z"/><path fill="#fff" stroke="#7d3f2b" stroke-width="3" stroke-linejoin="round" d="M219 243q21 6 42 0q-6 17-21 17t-21-17z"/></g></g>
+      </svg>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <div class="foot"><span>© 2027 Yash Repal</span><span>GenAI &amp; Agentic Systems</span></div>
+  </div>
+</footer>
 
-</div>
-
-<script src="portfolio.js"></script>
 </body>
 </html>

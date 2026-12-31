@@ -5,89 +5,92 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Blog — Yash Repal</title>
 <meta name="description" content="Notes on GenAI, agentic systems, RAG and cloud workflows by Yash Repal." />
+<meta property="og:title" content="Blog — Yash Repal" />
+<meta property="og:description" content="Notes on GenAI, agentic systems, RAG and cloud workflows by Yash Repal." />
+<meta property="og:url" content="https://yashrepal.vercel.app/Blog.html" />
+<meta property="og:image" content="https://yashrepal.vercel.app/assets/share.png" />
+<meta name="theme-color" content="#f8fafb" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="stylesheet" href="styles.css" />
 <link rel="stylesheet" href="blog.css" />
+<script src="site.js"></script>
 </head>
-<body class="blog">
+<body>
+<a class="skip" href="#main">Skip to content</a>
 
-<div class="progress-bar"></div>
-<div class="aurora"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
-<div class="stardust"></div>
-
-<nav>
-  <div class="nav-inner">
-    <a class="brand" href="index.html"><span class="mark">YR</span>Yash Repal</a>
-    <div class="nav-links">
+<nav class="site-nav" aria-label="Main">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="Home"><img src="assets/avatar.svg" alt="" width="40" height="40" /></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <div class="nav-links" id="menu">
       <a href="index.html#about">About</a>
       <a href="index.html#stack">Stack</a>
       <a href="index.html#work">Work</a>
-      <a href="Blog.html" class="active">Blog</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="Blog.html" aria-current="page">Blog</a>
       <a class="nav-cta" href="index.html#contact">Let's talk</a>
     </div>
-    <button class="menu-btn" aria-label="Menu">☰</button>
   </div>
 </nav>
 
-<div class="shell">
-  <header class="blog-hero" data-screen-label="Blog hero">
-    <div class="wrap">
-      <span class="sec-kicker reveal in">Writing · Notes · Field reports</span>
-      <h1 class="reveal in" data-d="1">The <span class="grad">Blog</span></h1>
-      <p class="reveal in" data-d="2">Working notes on building Generative &amp; Agentic AI — what holds up in production, what breaks, and the engineering in between.</p>
+<main id="main">
+  <header class="blog-head">
+    <div class="wrap blog-head-grid">
+      <div>
+      <p class="topics">Writing · Notes · Field reports</p>
+      <h1>The Blog</h1>
+      <p class="intro">Working notes on building Generative &amp; Agentic AI — what holds up in production, what breaks, and the engineering in between.</p>
+      </div>
+      <svg class="figure reader" viewBox="0 0 520 548" role="img" aria-label="Illustration of Yash reading">
+        <g class="person"><path fill="#10202f" d="M226 338q34-20 68 0l-6 26h-56z"/><path fill="#a96d4a" d="M233 300h54v84h-54z"/><path fill="#8f583a" opacity=".55" d="M233 322q27 30 54 0v12q-27 28-54 0z"/><path class="c-knit" d="M224 338C206 354 176 360 152 370C138 376 132 390 136 408L152 548H368L384 408C388 390 382 376 368 370C344 360 314 354 296 338Q260 392 224 338Z"/><g transform="translate(222 440)"><rect width="76" height="84" rx="3" fill="#a9cfe0"/><path fill="#7fb0c6" d="M0 62q20-16 38-6t38-4v32H0z"/><path fill="#1b3147" d="M33 84V34l5-14 5 14v50zM23 0h4v84h-4zM49 0h4v84h-4z"/></g><g fill="none" stroke="#33506b" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M168 430q10 12 24 14M352 430q-10 12-24 14M166 470q8 8 18 10M354 470q-8 8-18 10"/></g><path fill="none" stroke="#33506b" stroke-width="10" stroke-linecap="round" d="M225 340Q260 392 295 340"/><path fill="none" stroke="#1b3147" stroke-width="54" stroke-linecap="round" stroke-linejoin="round" d="M158 400L84 556"/><path fill="none" stroke="#3d5b77" stroke-width="3" stroke-linecap="round" d="M184 408L122 540"/><path fill="none" stroke="#1b3147" stroke-width="54" stroke-linecap="round" stroke-linejoin="round" d="M362 400L436 556"/><path fill="none" stroke="#3d5b77" stroke-width="3" stroke-linecap="round" d="M336 408L398 540"/><g class="head" transform="translate(20 62)"><ellipse class="c-skin" cx="177" cy="196" rx="11" ry="17"/><ellipse class="c-skin" cx="303" cy="196" rx="11" ry="17"/><path class="c-skin" d="M180 122h120v80c-2 44-32 74-60 74s-58-30-60-74z"/><path class="c-hair" d="M176 172c-4-30 6-52 64-52s68 22 64 52l-7 2c-1-18-6-28-14-32-20 6-66 6-86 0-8 4-13 14-14 32z"/><circle class="c-hair" cx="181" cy="146" r="20"/><circle class="c-hair" cx="186" cy="122" r="23"/><circle class="c-hair" cx="204" cy="102" r="25"/><circle class="c-hair" cx="230" cy="90" r="27"/><circle class="c-hair" cx="258" cy="91" r="26"/><circle class="c-hair" cx="281" cy="104" r="24"/><circle class="c-hair" cx="296" cy="124" r="22"/><circle class="c-hair" cx="301" cy="147" r="18"/><circle class="c-hair" cx="212" cy="122" r="24"/><circle class="c-hair" cx="242" cy="116" r="28"/><circle class="c-hair" cx="270" cy="122" r="24"/><g fill="none" stroke="#4b4a5c" stroke-width="3" stroke-linecap="round"><path d="M196 108q8-14 22-10"/><path d="M226 92q12-12 26-2"/><path d="M262 98q14-6 20 8"/><path d="M188 134q2-12 14-14"/><path d="M214 124q10-14 24-6"/><path d="M252 118q14-10 24 4"/><path d="M286 130q10 0 10 12"/></g><g class="brows" fill="none" stroke="#1d1b24" stroke-width="5.5" stroke-linecap="round"><path d="M195 166q15-9 31-3"/><path d="M254 163q16-6 31 3"/></g><g class="lids"><ellipse fill="#fff" cx="211" cy="197" rx="12" ry="8.5"/><ellipse fill="#fff" cx="269" cy="197" rx="12" ry="8.5"/><g class="pupils" transform="translate(0 4)"><circle fill="#1d1b24" cx="211" cy="197" r="6.8"/><circle fill="#1d1b24" cx="269" cy="197" r="6.8"/><circle fill="#fff" cx="213" cy="195" r="1.8"/><circle fill="#fff" cx="271" cy="195" r="1.8"/></g></g><g fill="none" stroke="#1d1b24" stroke-width="4.5"><circle cx="211" cy="197" r="25" fill="#fff" fill-opacity=".16"/><circle cx="269" cy="197" r="25" fill="#fff" fill-opacity=".16"/><path d="M236 194q4-4 8 0M186 193l-9-3M294 193l9-3"/></g><path fill="none" stroke="#a96d4a" stroke-width="4" stroke-linecap="round" d="M239 206q-6 17 4 18"/><path fill="#8a5237" opacity=".35" d="M222 236q18-9 36 0q-18-3-36 0z"/><path fill="#fff" stroke="#7d3f2b" stroke-width="3" stroke-linejoin="round" d="M219 243q21 6 42 0q-6 17-21 17t-21-17z"/></g></g>
+        <g class="book"><path fill="none" stroke="#1b3147" stroke-width="54" stroke-linecap="round" stroke-linejoin="round" d="M66 580L84 510M454 580L436 510"/><path fill="none" stroke="#33506b" stroke-width="12" stroke-linecap="round" d="M65 498L105 507M455 498L415 507"/><path fill="#f8fafb" stroke="#14212e" stroke-width="4" stroke-linejoin="round" d="M112 400q80-22 148 8q68-30 148-8v148H112z"/><path stroke="#14212e" stroke-width="4" d="M260 408v140"/><g fill="none" stroke="#a9bccb" stroke-width="6" stroke-linecap="round"><path d="M140 432q50-8 96 6M140 458q50-8 70 0M284 438q46-14 96-6M284 464q46-14 70-6M284 490q46-14 96-6"/></g><path stroke="#fbd467" stroke-width="12" stroke-linecap="round" fill="none" d="M140 486q50-8 92 6"/><g transform="translate(96 478) scale(1 1)"><rect class="c-skin" x="-20" y="-30" width="40" height="62" rx="19"/><rect class="c-skin" x="6" y="-28" width="36" height="14" rx="7" stroke="#a96d4a" stroke-width="1.5"/><rect class="c-skin" x="6" y="-13" width="36" height="14" rx="7" stroke="#a96d4a" stroke-width="1.5"/><rect class="c-skin" x="6" y="2" width="36" height="14" rx="7" stroke="#a96d4a" stroke-width="1.5"/><rect class="c-skin" x="6" y="17" width="36" height="14" rx="7" stroke="#a96d4a" stroke-width="1.5"/></g><g transform="translate(424 478) scale(-1 1)"><rect class="c-skin" x="-20" y="-30" width="40" height="62" rx="19"/><rect class="c-skin" x="6" y="-28" width="36" height="14" rx="7" stroke="#a96d4a" stroke-width="1.5"/><rect class="c-skin" x="6" y="-13" width="36" height="14" rx="7" stroke="#a96d4a" stroke-width="1.5"/><rect class="c-skin" x="6" y="2" width="36" height="14" rx="7" stroke="#a96d4a" stroke-width="1.5"/><rect class="c-skin" x="6" y="17" width="36" height="14" rx="7" stroke="#a96d4a" stroke-width="1.5"/></g></g>
+      </svg>
     </div>
   </header>
 
-  <main class="wrap">
-    <div class="filterbar reveal">
-      <button class="filter-chip active" data-filter="all">All</button>
-      <button class="filter-chip" data-filter="RAG">RAG</button>
-      <button class="filter-chip" data-filter="Agents">Agents</button>
-      <button class="filter-chip" data-filter="LLMs">LLMs</button>
-      <button class="filter-chip" data-filter="Cloud">Cloud</button>
+  <div class="wrap blog-main">
+    <div class="filterbar" role="group" aria-label="Filter posts by topic">
+      <button class="filter-chip" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter-chip" type="button" data-filter="RAG" aria-pressed="false">RAG</button>
+      <button class="filter-chip" type="button" data-filter="Agents" aria-pressed="false">Agents</button>
+      <button class="filter-chip" type="button" data-filter="LLMs" aria-pressed="false">LLMs</button>
+      <button class="filter-chip" type="button" data-filter="Cloud" aria-pressed="false">Cloud</button>
     </div>
 
-    <div class="post-grid">
-      <!-- featured -->
-      <a class="post-card featured reveal" data-tilt data-tags="RAG,Agents" href="Article-RAG-Pipelines.html">
-        <div class="feat-visual"><span class="glyph">RAG</span></div>
-        <div>
-          <span class="badge-feat">★ Featured</span>
-          <div class="meta-row" style="margin-top:10px"><span class="tagpill">RAG</span><span>Jun 12, 2026</span><span>·</span><span>9 min read</span></div>
-          <h2>Designing RAG pipelines that actually stay accurate</h2>
-          <p class="excerpt">Most RAG demos look magical and quietly hallucinate in production. Here's the architecture I reach for — chunking that respects meaning, retrieval that's measured not vibed, and the evaluation loop that keeps answers grounded as your corpus grows.</p>
-          <span class="readmore">Read article →</span>
-        </div>
-      </a>
-
-      <!-- coming soon -->
-      <div class="post-card soon reveal" data-d="1" data-tags="Agents">
-        <div class="meta-row"><span class="tagpill">Agents</span><span>Coming soon</span></div>
-        <h3>What I learned building an MCP server for docs</h3>
-        <p class="excerpt">Turning documentation into a first-class tool for LLM agents via the Model Context Protocol — resource design, retrieval, and the gotchas nobody warns you about.</p>
-        <span class="readmore">In progress</span>
+    <a class="featured" data-tags="RAG,Agents" href="Article-RAG-Pipelines.html">
+      <div>
+        <div class="meta"><span>Featured</span><span>RAG</span><span>Jun 12, 2026</span><span>9 min read</span></div>
+        <h2>Designing RAG pipelines that actually stay accurate</h2>
+        <p class="excerpt">Most RAG demos look magical and quietly hallucinate in production. Here's the architecture I reach for — chunking that respects meaning, retrieval that's measured not vibed, and the evaluation loop that keeps answers grounded as your corpus grows.</p>
+        <span class="link">Read article</span>
       </div>
+      <div class="diagram"><svg viewBox="0 0 280 230" role="img" aria-label="Thirty retrieved chunks, five kept after reranking"><rect class="d-paper" x="0" y="0" width="40" height="38" rx="1.5" data-cell style="--i:0"/><rect class="d-paper" x="48" y="0" width="40" height="38" rx="1.5" data-cell style="--i:1"/><rect class="d-paper" x="96" y="0" width="40" height="38" rx="1.5" data-cell style="--i:2"/><rect class="d-accent" x="144" y="0" width="40" height="38" rx="1.5" data-cell=keep style="--i:3"/><rect class="d-paper" x="192" y="0" width="40" height="38" rx="1.5" data-cell style="--i:4"/><rect class="d-paper" x="240" y="0" width="40" height="38" rx="1.5" data-cell style="--i:5"/><rect class="d-paper" x="0" y="47" width="40" height="38" rx="1.5" data-cell style="--i:6"/><rect class="d-paper" x="48" y="47" width="40" height="38" rx="1.5" data-cell style="--i:7"/><rect class="d-accent" x="96" y="47" width="40" height="38" rx="1.5" data-cell=keep style="--i:8"/><rect class="d-paper" x="144" y="47" width="40" height="38" rx="1.5" data-cell style="--i:9"/><rect class="d-paper" x="192" y="47" width="40" height="38" rx="1.5" data-cell style="--i:10"/><rect class="d-paper" x="240" y="47" width="40" height="38" rx="1.5" data-cell style="--i:11"/><rect class="d-paper" x="0" y="94" width="40" height="38" rx="1.5" data-cell style="--i:12"/><rect class="d-paper" x="48" y="94" width="40" height="38" rx="1.5" data-cell style="--i:13"/><rect class="d-accent" x="96" y="94" width="40" height="38" rx="1.5" data-cell=keep style="--i:14"/><rect class="d-paper" x="144" y="94" width="40" height="38" rx="1.5" data-cell style="--i:15"/><rect class="d-paper" x="192" y="94" width="40" height="38" rx="1.5" data-cell style="--i:16"/><rect class="d-paper" x="240" y="94" width="40" height="38" rx="1.5" data-cell style="--i:17"/><rect class="d-paper" x="0" y="141" width="40" height="38" rx="1.5" data-cell style="--i:18"/><rect class="d-paper" x="48" y="141" width="40" height="38" rx="1.5" data-cell style="--i:19"/><rect class="d-paper" x="96" y="141" width="40" height="38" rx="1.5" data-cell style="--i:20"/><rect class="d-accent" x="144" y="141" width="40" height="38" rx="1.5" data-cell=keep style="--i:21"/><rect class="d-paper" x="192" y="141" width="40" height="38" rx="1.5" data-cell style="--i:22"/><rect class="d-paper" x="240" y="141" width="40" height="38" rx="1.5" data-cell style="--i:23"/><rect class="d-paper" x="0" y="188" width="40" height="38" rx="1.5" data-cell style="--i:24"/><rect class="d-accent" x="48" y="188" width="40" height="38" rx="1.5" data-cell=keep style="--i:25"/><rect class="d-paper" x="96" y="188" width="40" height="38" rx="1.5" data-cell style="--i:26"/><rect class="d-paper" x="144" y="188" width="40" height="38" rx="1.5" data-cell style="--i:27"/><rect class="d-paper" x="192" y="188" width="40" height="38" rx="1.5" data-cell style="--i:28"/><rect class="d-paper" x="240" y="188" width="40" height="38" rx="1.5" data-cell style="--i:29"/></svg></div>
+    </a>
 
-      <div class="post-card soon reveal" data-d="2" data-tags="LLMs">
-        <div class="meta-row"><span class="tagpill">LLMs</span><span>Coming soon</span></div>
-        <h3>Recursive Language Models: reasoning past the context window</h3>
-        <p class="excerpt">A practical look at letting a model recursively call itself over long inputs — decomposing, summarizing, and re-aggregating context to reason far beyond a single window.</p>
-        <span class="readmore">In progress</span>
-      </div>
+    <div>
+      <article class="post" data-tags="Agents" data-reveal>
+        <span class="meta">Coming soon</span>
+        <div><h3>What I learned building an MCP server for docs</h3><p class="excerpt">Turning documentation into a first-class tool for LLM agents via the Model Context Protocol — resource design, retrieval, and the gotchas nobody warns you about.</p></div>
+        <span class="meta">Agents</span>
+      </article>
+      <article class="post" data-tags="LLMs" data-reveal>
+        <span class="meta">Coming soon</span>
+        <div><h3>Recursive Language Models: reasoning past the context window</h3><p class="excerpt">A practical look at letting a model recursively call itself over long inputs — decomposing, summarizing, and re-aggregating context to reason far beyond a single window.</p></div>
+        <span class="meta">LLMs</span>
+      </article>
     </div>
-  </main>
+    <p class="no-posts" role="status" hidden>No posts on this topic yet.</p>
+  </div>
+</main>
 
-  <footer>
-    <div class="wrap foot-inner">
-      <span>© 2026 Yash Repal</span>
-      <span>GenAI · Agentic AI · Cloud Workflows</span>
-    </div>
-  </footer>
-</div>
+<footer>
+  <div class="wrap">
+    <div class="foot"><span>© 2027 Yash Repal</span><span>GenAI &amp; Agentic Systems</span></div>
+  </div>
+</footer>
 
-<script src="blog.js"></script>
 </body>
 </html>
