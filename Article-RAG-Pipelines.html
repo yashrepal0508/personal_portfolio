@@ -7,7 +7,7 @@
 <meta name="description" content="The architecture I reach for to keep retrieval-augmented generation grounded in production." />
 <meta property="og:title" content="Designing RAG pipelines that actually stay accurate — Yash Repal" />
 <meta property="og:description" content="The architecture I reach for to keep retrieval-augmented generation grounded in production." />
-<meta property="og:url" content="https://yashrepal.vercel.app/Article-RAG-Pipelines.html" />
+<meta property="og:url" content="https://yashrepal.vercel.app/Article-RAG-Pipelines" />
 <meta property="og:image" content="https://yashrepal.vercel.app/assets/share.png" />
 <meta property="og:type" content="article" />
 <meta name="theme-color" content="#f8fafb" />
@@ -24,15 +24,15 @@
 
 <nav class="site-nav" aria-label="Main">
   <div class="wrap nav-inner">
-    <a class="brand" href="index.html" aria-label="Home"><img src="assets/avatar.svg" alt="" width="40" height="40" /></a>
+    <a class="brand" href="/" aria-label="Home"><img src="assets/avatar.svg" alt="" width="40" height="40" /></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
     <div class="nav-links" id="menu">
-      <a href="index.html#about">About</a>
-      <a href="index.html#stack">Stack</a>
-      <a href="index.html#work">Work</a>
-      <a href="index.html#experience">Experience</a>
-      <a href="Blog.html" aria-current="page">Blog</a>
-      <a class="nav-cta" href="index.html#contact">Let's talk</a>
+      <a href="/#about">About</a>
+      <a href="/#stack">Stack</a>
+      <a href="/#work">Work</a>
+      <a href="/#experience">Experience</a>
+      <a href="Blog" aria-current="page">Blog</a>
+      <a class="nav-cta" href="/#contact">Let's talk</a>
     </div>
   </div>
 </nav>
@@ -40,7 +40,7 @@
 <main id="main">
   <header class="article-head">
     <div class="wrap">
-      <a class="link back-link" href="Blog.html">Back to blog</a>
+      <a class="link back-link" href="Blog">Back to blog</a>
       <div class="meta">RAG</div>
       <h1>Designing RAG pipelines that actually stay accurate</h1>
       <div class="article-meta">
@@ -127,14 +127,14 @@ score    = evaluate(answer, hits)            <span class="c"># recall · faithfu
       <p>None of these stages is exotic. The discipline is in keeping each one observable, so that when accuracy slips — and it will, as the corpus and the questions evolve — you can point at the stage that moved instead of rewriting the prompt and praying. That's the whole difference between a RAG demo and a RAG system you can trust.</p>
 
       <hr />
-      <p class="signoff">Thanks for reading. If you're working on something in this space, I'd genuinely like to hear about it — find me on the <a href="index.html#contact">contact section</a>.</p>
+      <p class="signoff">Thanks for reading. If you're working on something in this space, I'd genuinely like to hear about it — find me on the <a href="/#contact">contact section</a>.</p>
     </article>
     </div>
     <div class="article-foot">
       <span>Share this</span>
       <button class="link text-btn" type="button" data-copy aria-live="polite">Copy link</button>
       <a class="link" href="https://twitter.com/intent/tweet?text=Designing%20RAG%20pipelines%20that%20stay%20accurate" target="_blank" rel="noopener">Share on X</a>
-      <a class="link" href="Blog.html">All posts</a>
+      <a class="link" href="Blog">All posts</a>
     </div>
   </div>
 </main>
