@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tokenization: why LLMs don't see words — Yash Repal</title>
+<meta name="description" content="How LLM tokenizers split text into tokens: BPE worked by hand, real token counts for English, Hindi, code and numbers, and five revision questions." />
+<meta property="og:title" content="Tokenization: why LLMs don't see words — Yash Repal" />
+<meta property="og:description" content="How LLM tokenizers split text into tokens: BPE worked by hand, real token counts for English, Hindi, code and numbers, and five revision questions." />
+<meta property="og:url" content="https://yashrepal.vercel.app/Article-Tokenization.html" />
+<meta property="og:image" content="https://yashrepal.vercel.app/assets/share.png" />
+<meta property="og:type" content="article" />
+<meta name="theme-color" content="#f8fafb" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="blog.css" />
+<script src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="site-nav" aria-label="Main">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html" aria-label="Home"><img src="assets/avatar.svg" alt="" width="40" height="40" /></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <div class="nav-links" id="menu">
+      <a href="index.html#about">About</a>
+      <a href="index.html#stack">Stack</a>
+      <a href="index.html#work">Work</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="Blog.html" aria-current="page">Blog</a>
+      <a class="nav-cta" href="index.html#contact">Let's talk</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <header class="article-head">
+    <div class="wrap">
+      <a class="link back-link" href="Blog.html">Back to blog</a>
+      <div class="meta"><span>LLMs</span><span>AI Concepts, part 1</span></div>
+      <h1>Tokenization: why LLMs don't see words</h1>
+      <div class="article-meta">
+        <span class="who"><img class="av" src="assets/avatar.svg" alt="" width="40" height="40" />Yash Repal</span>
+        <span>Jan 1, 2027</span>
+        <span>6 min read</span>
+        <button class="link text-btn" type="button" data-copy aria-live="polite">Copy link</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="article-body">
+      <details class="toc" open>
+        <summary>On this page</summary>
+        <ul>
+        <li><a href="#idea">The idea</a></li>
+        <li><a href="#why-subwords">Why not words or letters?</a></li>
+        <li><a href="#bpe">How BPE works</a></li>
+        <li><a href="#try-it">Try it yourself</a></li>
+        <li><a href="#at-work">Why it matters at work</a></li>
+        <li><a href="#mistakes">Common mistakes</a></li>
+        <li><a href="#revision">Quick revision</a></li>
+      </ul>
+      </details>
+      <article class="prose">
+      <p class="lead">A language model never reads your prompt the way you typed it. Before the model sees anything, a tokenizer cuts the text into pieces and swaps each piece for a number. That small step affects your bill, your context window, and some of the strange mistakes models make.</p>
+
+      <h2 id="idea">The idea in three lines</h2>
+      <ul>
+        <li>A <strong>token</strong> is a piece of text: a whole word, part of a word, a space or a symbol.</li>
+        <li>A <strong>tokenizer</strong> has a fixed list of tokens, called the vocabulary, and each token has an ID.</li>
+        <li>Text becomes a list of IDs on the way in. The model predicts IDs, and they are turned back into text on the way out.</li>
+      </ul>
+      <p>In GPT-4o’s tokenizer, the word “tokenization” is two tokens: <span class="tks"><span class="tk">token</span><span class="tk">ization</span></span> with the IDs <code>10346</code> and <code>2860</code>. The model works with those two numbers, not with twelve letters.</p>
+
+      <h2 id="why-subwords">Why not just use words or letters?</h2>
+      <p>Both are simpler, and both have a problem.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Ways to split text">
+      <table>
+        <thead><tr><th scope="col">Split by</th><th scope="col">Good</th><th scope="col">Bad</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Words</th><td>Short sequences</td><td>Huge vocabulary, and new words or typos have no entry</td></tr>
+          <tr><th scope="row">Characters</th><td>Small vocabulary, handles anything</td><td>Very long sequences, so more compute and less room in the context</td></tr>
+          <tr><th scope="row">Subwords</th><td>Common words stay whole, rare words are built from pieces</td><td>The splits can look odd to a human</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>Subwords are the middle ground, and most of today’s LLMs use them.</p>
+
+      <h2 id="bpe">How BPE builds the pieces</h2>
+      <p><strong>Byte Pair Encoding</strong> (BPE) started as a compression method and is now one of the most common ways to build a tokenizer. The rule is short: count every pair of neighbours, merge the most frequent pair, repeat.</p>
+      <p>Here it is on a tiny training text of three words: <em>low</em>, <em>lower</em> and <em>lowest</em>.</p>
+      <figure class="bpe">
+        <div class="bpe-row"><span class="bpe-label">Start</span><span class="bpe-words" role="img" aria-label="l o w, l o w e r, l o w e s t"><span class="tks"><span class="tk">l</span><span class="tk">o</span><span class="tk">w</span></span><span class="tks"><span class="tk">l</span><span class="tk">o</span><span class="tk">w</span><span class="tk">e</span><span class="tk">r</span></span><span class="tks"><span class="tk">l</span><span class="tk">o</span><span class="tk">w</span><span class="tk">e</span><span class="tk">s</span><span class="tk">t</span></span></span></div>
+        <div class="bpe-row"><span class="bpe-label">Merge 1: <b>l + o</b>, seen 3 times</span><span class="bpe-words" role="img" aria-label="lo w, lo w e r, lo w e s t"><span class="tks"><span class="tk new">lo</span><span class="tk">w</span></span><span class="tks"><span class="tk new">lo</span><span class="tk">w</span><span class="tk">e</span><span class="tk">r</span></span><span class="tks"><span class="tk new">lo</span><span class="tk">w</span><span class="tk">e</span><span class="tk">s</span><span class="tk">t</span></span></span></div>
+        <div class="bpe-row"><span class="bpe-label">Merge 2: <b>lo + w</b>, seen 3 times</span><span class="bpe-words" role="img" aria-label="low, low e r, low e s t"><span class="tks"><span class="tk new">low</span></span><span class="tks"><span class="tk new">low</span><span class="tk">e</span><span class="tk">r</span></span><span class="tks"><span class="tk new">low</span><span class="tk">e</span><span class="tk">s</span><span class="tk">t</span></span></span></div>
+        <div class="bpe-row"><span class="bpe-label">Merge 3: <b>low + e</b>, seen 2 times</span><span class="bpe-words" role="img" aria-label="low, lowe r, lowe s t"><span class="tks"><span class="tk">low</span></span><span class="tks"><span class="tk new">lowe</span><span class="tk">r</span></span><span class="tks"><span class="tk new">lowe</span><span class="tk">s</span><span class="tk">t</span></span></span></div>
+        <figcaption>The new piece at each step is in yellow. In step 1, “l + o” and “o + w” are tied at three, so the first one wins.</figcaption>
+      </figure>
+      <p>After three merges, every remaining pair appears only once, so we stop. A real tokenizer does the same thing on a huge amount of text and stops at a chosen vocabulary size. GPT-4o’s has about 200,000 tokens.</p>
+      <p>Now give it a word it never saw: <em>slow</em>. It knows the letter “s” from <em>lowest</em>, and it knows “low”, so the result is <span class="tks"><span class="tk">s</span><span class="tk">low</span></span>. No error, just two pieces.</p>
+      <div class="callout"><p>GPT-style tokenizers start from <strong>bytes</strong>, not letters. All text is made of bytes, so they can encode any language or emoji, even if it takes more tokens.</p></div>
+      <p>BPE isn’t the only method. BERT uses WordPiece and T5 uses Unigram. They choose pieces differently, but the goal is the same.</p>
+
+      <h2 id="try-it">Try it yourself</h2>
+      <p>OpenAI’s <code>tiktoken</code> library runs these tokenizers on your own machine, with no API key. Install it with <code>pip install tiktoken</code>.</p>
+      <pre tabindex="0"><code><span class="k">import</span> tiktoken
+
+samples = {
+    <span class="s">"English"</span>: <span class="s">"How do I reset my password?"</span>,
+    <span class="s">"Hindi"</span>: <span class="s">"मैं अपना पासवर्ड कैसे रीसेट करूँ?"</span>,
+    <span class="s">"Python"</span>: <span class="s">"def add(a, b):\n    return a + b"</span>,
+    <span class="s">"Number"</span>: <span class="s">"9876543210123456"</span>,
+}
+
+old = tiktoken.encoding_for_model(<span class="s">"gpt-4"</span>)
+new = tiktoken.encoding_for_model(<span class="s">"gpt-4o"</span>)
+
+<span class="k">for</span> name, text <span class="k">in</span> samples.items():
+    <span class="f">print</span>(name, <span class="f">len</span>(old.encode(text)), <span class="f">len</span>(new.encode(text)))
+
+<span class="c"># see the actual pieces</span>
+<span class="f">print</span>([new.decode([i]) <span class="k">for</span> i <span class="k">in</span> new.encode(<span class="s">"tokenization"</span>)])</code></pre>
+      <p>These are the results:</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Token counts">
+      <table class="nums">
+        <thead><tr><th scope="col">Text</th><th scope="col">Characters</th><th scope="col"><span class="nb">GPT-4</span> tokens</th><th scope="col"><span class="nb">GPT-4o</span> tokens</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">English sentence</th><td>27</td><td>7</td><td>7</td></tr>
+          <tr><th scope="row">Same sentence in Hindi</th><td>33</td><td><mark>35</mark></td><td><mark>12</mark></td></tr>
+          <tr><th scope="row">Two lines of Python</th><td>31</td><td>11</td><td>11</td></tr>
+          <tr><th scope="row">16-digit number</th><td>16</td><td>6</td><td>6</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>The Hindi row is the interesting one. Both sentences have six words and mean the same thing, but the older tokenizer needs <strong>five times as many tokens</strong> for the Hindi one. The newer tokenizer brings that down from 35 to 12, which is still more than English.</p>
+      <p>You can see why in a single word. In GPT-4o’s tokenizer, “password” is one token in the English sentence. In the Hindi one it is three: <span class="tks" lang="hi"><span class="tk">पास</span><span class="tk">व</span><span class="tk">र्ड</span></span>.</p>
+      <p>The number is worth a look too. It is cut into groups of three from the left: <span class="tks"><span class="tk">987</span><span class="tk">654</span><span class="tk">321</span><span class="tk">012</span><span class="tk">345</span><span class="tk">6</span></span>. Those groups don’t match thousands or millions, which is one reason long arithmetic is hard for a model.</p>
+
+      <h2 id="at-work">Why it matters at work</h2>
+      <ul>
+        <li><strong>Cost.</strong> LLM APIs usually charge per token, for both input and output. A product used in Hindi can cost more than the same product in English.</li>
+        <li><strong>Context window.</strong> The limit is in tokens, so the same window holds less text in some languages than in others.</li>
+        <li><strong>RAG chunks.</strong> Chunk sizes are often set in tokens because embedding models have a token limit. There is more on chunking in <a href="Article-RAG-Pipelines.html#chunking">my post on RAG pipelines</a>.</li>
+        <li><strong>Speed.</strong> Models normally write one token at a time, so more output tokens means a longer wait.</li>
+      </ul>
+
+      <h2 id="mistakes">Common mistakes</h2>
+      <ul>
+        <li><strong>Estimating from word count.</strong> “About four characters per token” is fine for English. The Hindi sentence on the older tokenizer used more tokens than it had characters.</li>
+        <li><strong>Using the wrong tokenizer.</strong> Every model family has its own. Count with the one that belongs to the model you are calling.</li>
+        <li><strong>Forgetting spaces and capitals.</strong> <code>hello</code>, <code>Hello</code> and <code>hello</code> with a space in front are three different tokens. <code>HELLO</code> is two: <span class="tks"><span class="tk">HEL</span><span class="tk">LO</span></span>.</li>
+        <li><strong>Counting only your own text.</strong> Chat APIs also add tokens for message formatting, and system prompts and tool definitions count too. The usage numbers in the API response are the ones to trust.</li>
+      </ul>
+
+      <h2 id="revision">Quick revision</h2>
+      <p>Try to answer each one before you open it.</p>
+      <div class="qa">
+        <details><summary>Why do LLMs use subwords instead of words or characters?</summary><p>Whole words need an enormous vocabulary and still fail on new words. Single characters cover everything but make sequences very long, which costs more compute and context. Subwords keep common words short and can still build any rare word from pieces.</p></details>
+        <details><summary>How does BPE decide what to merge?</summary><p>It counts every pair of neighbouring pieces in the training text, merges the most frequent pair into a new piece, and repeats until the vocabulary reaches its target size. It goes by frequency only, not by meaning or grammar.</p></details>
+        <details><summary>What happens when the model sees a word it has never seen before?</summary><p>The word is split into smaller pieces that are in the vocabulary. Byte-level tokenizers can always fall back to single bytes, so there is no “unknown word” error. The word just uses more tokens.</p></details>
+        <details><summary>Why can the same sentence cost more in Hindi than in English?</summary><p>Merges are learned from the training text. A language with less text there gets fewer merges, so its words stay in smaller pieces. Hindi characters also take three bytes each in UTF-8, so a byte-level tokenizer starts from more pieces. Newer tokenizers narrow the gap but don’t close it.</p></details>
+        <details><summary>Why do LLMs struggle to count the letters in a word like “strawberry”?</summary><p>The model receives token IDs, not letters. With a space in front, “strawberry” is a single token in GPT-4o’s tokenizer, so nothing in the input shows its three r’s. The model has to rely on what it learned about spelling, or spell the word out first.</p></details>
+      </div>
+
+      <hr />
+      <p class="signoff">This is part 1 of AI Concepts, a series of notes I’m writing as I go through each topic step by step. Next up: context windows and sampling. Spotted a mistake? Tell me through the <a href="index.html#contact">contact section</a>.</p>
+    </article>
+    </div>
+    <div class="article-foot">
+      <span>Share this</span>
+      <button class="link text-btn" type="button" data-copy aria-live="polite">Copy link</button>
+      <a class="link" href="https://twitter.com/intent/tweet?text=Tokenization%3A%20why%20LLMs%20don%27t%20see%20words" target="_blank" rel="noopener">Share on X</a>
+      <a class="link" href="Blog.html">All posts</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot"><span>© 2027 Yash Repal</span><span>GenAI &amp; Agentic Systems</span></div>
+  </div>
+</footer>
+
+</body>
+</html>

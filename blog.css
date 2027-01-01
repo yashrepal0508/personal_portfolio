@@ -67,6 +67,34 @@
 .prose hr{border:0;border-top:1px solid var(--line);margin-block:var(--s-5)}
 .prose .signoff{color:var(--ink-soft)}
 
+/* tokens, tables and revision questions */
+.tks{display:inline-flex;gap:2px;vertical-align:baseline}
+.tk{font:500 .85em/1.5 var(--mono);background:var(--mist);border-radius:var(--radius);padding:.05em .4em}
+.prose p .tk:nth-child(3n+1){background:var(--sky)}
+.prose p .tk:nth-child(3n+2){background:var(--coral)}
+.prose p .tk:nth-child(3n){background:var(--mint)}
+.bpe{background:var(--mist);border-radius:var(--radius);padding:var(--s-3);font-family:var(--sans);font-size:var(--t-s)}
+.bpe-row + .bpe-row{margin-top:var(--s-3)}
+.bpe-label{display:block;color:var(--ink-soft);margin-bottom:.375rem}
+.bpe-label b{font:500 .95em var(--mono);color:var(--ink)}
+.bpe-words{display:flex;flex-wrap:wrap;gap:var(--s-1) var(--s-3)}
+.bpe .tk{font-size:1rem;background:var(--paper)}
+.bpe .tk.new{background:var(--sun)}
+.bpe figcaption{margin-top:var(--s-3);font-size:var(--t-xs);line-height:1.5;color:var(--ink-soft)}
+.table-scroll{overflow-x:auto}
+.nb{white-space:nowrap}
+.prose table{width:100%;border-collapse:collapse;font:400 var(--t-s)/1.5 var(--sans)}
+.prose th,.prose td{text-align:left;vertical-align:top;padding:.75rem var(--s-2) .75rem 0;border-bottom:1px solid var(--line)}
+.prose th{font-weight:600}
+.prose thead th{color:var(--ink-soft);border-bottom-color:var(--ink)}
+.prose .nums :is(th,td):not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.prose mark{background:var(--sun);color:inherit;border-radius:2px;padding-inline:.35em;margin-right:-.35em;font-weight:600}
+.qa details{border-top:1px solid var(--line)}
+.qa details:last-child{border-bottom:1px solid var(--line)}
+.qa summary{font:600 var(--t-m)/1.4 var(--sans);padding-block:var(--s-2);cursor:pointer}
+.qa summary:hover{color:var(--accent)}
+.qa p{padding-bottom:var(--s-3)}
+
 .article-foot{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-1) var(--s-3);padding-block:var(--s-3);border-top:1px solid var(--line);font-size:var(--t-s)}
 .article-foot > span{color:var(--ink-soft)}
 .article-foot > :last-child{margin-left:auto}
