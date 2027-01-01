@@ -1,0 +1,32 @@
+# When a new post is pushed to blog/, open an issue with a ready-to-send X post.
+name: Draft X post
+
+on:
+  push:
+    branches: [main]
+    paths: ['blog/*.html']
+  workflow_dispatch:
+    inputs:
+      page:
+        description: 'Blog file to draft a post for'
+        required: true
+        default: 'blog/tokenization.html'
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - run: python3 .github/x_post.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
+          BEFORE: ${{ github.event.before }}
+          PAGE: ${{ inputs.page }}

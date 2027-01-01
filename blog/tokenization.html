@@ -8,8 +8,18 @@
 <meta property="og:title" content="Tokenization: why LLMs don't see words — Yash Repal" />
 <meta property="og:description" content="How LLM tokenizers split text into tokens: BPE worked by hand, real token counts for English, Hindi, code and numbers, and five revision questions." />
 <meta property="og:url" content="https://yashrepal.vercel.app/blog/tokenization" />
-<meta property="og:image" content="https://yashrepal.vercel.app/assets/share.png" />
+<meta property="og:image" content="https://yashrepal.vercel.app/assets/share-tokenization.png" />
+<meta property="og:image:alt" content="Tokenization: why LLMs don't see words, with the title split into tokens" />
 <meta property="og:type" content="article" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="x-post" content="LLMs don't read words. They read tokens, and that affects your cost.
+
+Same question, two OpenAI tokenizers:
+
+English: 7 tokens in both
+Hindi: 35 in GPT-4, 12 in GPT-4o
+
+How tokenization works, with code you can run and five revision questions:" />
 <meta name="theme-color" content="#f8fafb" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -174,7 +184,7 @@ new = tiktoken.encoding_for_model(<span class="s">"gpt-4o"</span>)
     <div class="article-foot">
       <span>Share this</span>
       <button class="link text-btn" type="button" data-copy aria-live="polite">Copy link</button>
-      <a class="link" href="https://twitter.com/intent/tweet?text=Tokenization%3A%20why%20LLMs%20don%27t%20see%20words" target="_blank" rel="noopener">Share on X</a>
+      <a class="link" href="https://twitter.com/intent/tweet?text=Tokenization%3A%20why%20LLMs%20don%27t%20see%20words&amp;url=https%3A%2F%2Fyashrepal.vercel.app%2Fblog%2Ftokenization" target="_blank" rel="noopener">Share on X</a>
       <a class="link" href="/blog">All posts</a>
     </div>
   </div>
