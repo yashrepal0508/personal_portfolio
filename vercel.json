@@ -1,4 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/Article-Tokenization", "destination": "/blog/tokenization", "permanent": true },
+    { "source": "/Article-RAG-Pipelines", "destination": "/blog/rag-pipelines", "permanent": true }
+  ],
+  "rewrites": [{ "source": "/Blog", "destination": "/blog" }]
 }
